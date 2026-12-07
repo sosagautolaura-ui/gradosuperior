@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grado Superior — Tests y Autoevaluaciones</title>
+<style>
+:root{--bg:#eef2f8;--ink:#14213d;--mute:#5b6b88;--card:#fff;--line:#d3dcec;--ok:#12805c;--okb:#dff5ec;--no:#c2410c;--nob:#fde8df;--ac:#2347e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--ink:#eaf0ff;--mute:#93a3c4;--card:#18213a;--line:#2b3858;--ok:#4cd2a0;--okb:#123a30;--no:#ff9466;--nob:#41241a;--ac:#8aa4ff}}
+:root[data-theme="dark"]{--bg:#0e1424;--ink:#eaf0ff;--mute:#93a3c4;--card:#18213a;--line:#2b3858;--ok:#4cd2a0;--okb:#123a30;--no:#ff9466;--nob:#41241a;--ac:#8aa4ff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:600px;padding:18px 14px 32px}
+h1{font-size:1.5rem;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 14px;font-size:.92rem}
+.toolbar{display:flex;gap:8px;margin-bottom:14px}
+input{flex:1;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+button.rf{padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+button.rf:hover,.item:hover{border-color:var(--ac)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:15px 16px;transition:transform .12s,border-color .15s}
+.item:active{transform:scale(.99)}
+.it-t{font-weight:700;font-size:1.05rem;margin:0 0 3px}
+.it-f{font-size:.82rem;color:var(--mute);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.arr{font-weight:700;color:var(--ac);font-size:1.2rem;flex-shrink:0}
+.msg{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute)}
+.msg.err{border-color:var(--no);background:var(--nob);color:var(--ink)}
+.foot{margin-top:16px;text-align:center;font-size:.8rem;color:var(--mute)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style></head><body><main>
+<h1>Grado Superior — Tests</h1>
+<p class="sub">Selecciona una asignatura para abrir su cuestionario y modo estudio.</p>
+<div class="toolbar">
+  <input id="q" type="search" placeholder="Filtrar asignatura..." aria-label="Filtrar asignatura">
+  <button class="rf" id="rf" type="button" title="Actualizar lista">↻</button>
+</div>
+<div id="box" class="list"><div class="msg">Buscando tests en el repositorio...</div></div>
+<div class="foot" id="cnt"></div>
+</main>
+<script>
+const OWNER = "sosagautolaura-ui";
+const REPO = "gradosuperior";
+const CACHE_KEY = `gh_html_list_${OWNER}_${REPO}`;
+
+const $ = id => document.getElementById(id);
+let allItems = [];
+
+function prettyName(filename) {
+  return filename
+    .replace(/\.html$/i, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, c => c.toUpperCase());
+}
+
+async function extractTitle(fileUrl, fallbackName) {
+  try {
+    const res = await fetch(fileUrl);
+    if (!res.ok) return prettyName(fallbackName);
+    const html = await res.text();
+    const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    if (m && m[1].trim()) {
+      return m[1].replace(/\s+/g, " ").trim();
+    }
+  } catch (_) {}
+  return prettyName(fallbackName);
+}
+
+function render(filter = "") {
+  const term = filter.trim().toLowerCase();
+  const filtered = allItems.filter(it =>
+    it.title.toLowerCase().includes(term) || it.name.toLowerCase().includes(term)
+  );
+  const box = $("box");
+  if (!filtered.length) {
+    box.innerHTML = `<div class="msg">${allItems.length ? "No hay coincidencias con tu búsqueda." : "No se han encontrado archivos .html en la raíz del repositorio."}</div>`;
+    $("cnt").textContent = "";
+    return;
+  }
+  box.innerHTML = "";
+  filtered.forEach(it => {
+    const a = document.createElement("a");
+    a.className = "item";
+    a.href = "./" + encodeURIComponent(it.name);
+    a.innerHTML = `<div><div class="it-t"></div><div class="it-f"></div></div><div class="arr">→</div>`;
+    a.querySelector(".it-t").textContent = it.title;
+    a.querySelector(".it-f").textContent = it.name;
+    box.appendChild(a);
+  });
+  $("cnt").textContent = `${filtered.length} de ${allItems.length} archivo${allItems.length === 1 ? "" : "s"} disponible${allItems.length === 1 ? "" : "s"}`;
+}
+
+async function loadFiles(forceRefresh = false) {
+  const box = $("box");
+  if (!forceRefresh) {
+    try {
+      const cached = sessionStorage.getItem(CACHE_KEY);
+      if (cached) {
+        allItems = JSON.parse(cached);
+        render($("q").value);
+        return;
+      }
+    } catch (_) {}
+  }
+
+  box.innerHTML = `<div class="msg">Detectando archivos .html en ${OWNER}/${REPO}...</div>`;
+  try {
+    const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+    const res = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    const htmlFiles = (Array.isArray(data) ? data : [])
+      .filter(f => f.type === "file" && /\.html$/i.test(f.name) && f.name.toLowerCase() !== "index.html")
+      .sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+    allItems = await Promise.all(
+      htmlFiles.map(async f => ({
+        name: f.name,
+        title: await extractTitle("./" + encodeURIComponent(f.name), f.name)
+      }))
+    );
+
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify(allItems));
+    } catch (_) {}
+
+    render($("q").value);
+  } catch (err) {
+    box.innerHTML = `<div class="msg err">No se pudo cargar la lista automáticamente (${err.message}).<br><small>Comprueba que el repositorio <b>${OWNER}/${REPO}</b> sea público o vuelve a intentarlo en unos minutos.</small></div>`;
+    $("cnt").textContent = "";
+  }
+}
+
+$("q").addEventListener("input", e => render(e.target.value));
+$("rf").addEventListener("click", () => {
+  try { sessionStorage.removeItem(CACHE_KEY); } catch (_) {}
+  loadFiles(true);
+});
+
+loadFiles();
+</script></body></html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Intervención social: las 110 preguntas del examen</title>
+<style>
+:root{--bg:#eef2f8;--ink:#14213d;--mute:#5b6b88;--card:#fff;--line:#d3dcec;--ok:#12805c;--okb:#dff5ec;--no:#c2410c;--nob:#fde8df;--ac:#2347e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--ink:#eaf0ff;--mute:#93a3c4;--card:#18213a;--line:#2b3858;--ok:#4cd2a0;--okb:#123a30;--no:#ff9466;--nob:#41241a;--ac:#8aa4ff}}
+:root[data-theme="dark"]{--bg:#0e1424;--ink:#eaf0ff;--mute:#93a3c4;--card:#18213a;--line:#2b3858;--ok:#4cd2a0;--okb:#123a30;--no:#ff9466;--nob:#41241a;--ac:#8aa4ff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:600px;padding:18px 14px 32px}
+h1{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.9rem}
+.top{display:flex;gap:8px;margin-bottom:10px}
+select,.m{flex:1;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.m{cursor:pointer;font-weight:700;text-align:center}.m.on{border-color:var(--ac);color:var(--ac)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stats{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin-bottom:10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.tag{font-size:.8rem;color:var(--mute);margin-bottom:8px}
+.q{font-size:1.15rem;font-weight:700;margin-bottom:14px}
+.o{display:block;width:100%;text-align:left;padding:12px;margin-bottom:8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.x:empty,.qx:empty{display:none}.x{font-weight:400;font-size:.86rem;color:var(--mute);margin-top:3px}.qx{font-size:.92rem;color:var(--mute);margin:-8px 0 14px}
+.o.ok{border-color:var(--ok);background:var(--okb);font-weight:700}
+.o.no{border-color:var(--no);background:var(--nob)}
+.o:disabled{cursor:default;opacity:1}
+#ex{display:none;margin:4px 0 10px;padding:12px;border-left:4px solid var(--ok);background:var(--okb);border-radius:8px;font-size:.95rem}
+#nx{width:100%;padding:14px;border-radius:10px;border:2px solid var(--ac);background:var(--ac);color:var(--card);font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#done{display:none;text-align:center;padding:30px 10px}#done h2{font-size:1.6rem;margin:0 0 8px}
+</style></head><body><main>
+<h1>Intervención social: las 110 preguntas del examen</h1>
+<p class="sub">Estudiar: pregunta y respuesta correcta. Test: con las 4 opciones; si fallas, la pregunta vuelve hasta que la aciertes.</p>
+<div class="top"><select id="f" aria-label="Unidad"><option value="">Todas</option><option value="S">Semestral</option><option value="1">U1</option><option value="2">U2</option><option value="3">U3</option><option value="4">U4</option><option value="5">U5</option><option value="6">U6</option><option value="7">U7</option></select>
+<button class="m on" id="m1">Estudiar</button><button class="m" id="m2">Test</button></div>
+<div class="bar"><i id="p"></i></div>
+<div class="stats"><span id="s1"></span><span id="s2"></span></div>
+<div id="game"><div class="card"><div class="tag" id="tg"></div><div class="q" id="q"></div><div class="qx" id="qx"></div><div id="os"></div><div id="ex"></div><button id="nx">Siguiente</button></div></div>
+<div id="done"><h2>¡Todas dominadas!</h2><p>Repítelo mañana para fijarlas y vuelve a hacer el Test sin mirar.</p></div>
+</main>
+<script>
+const R=`S|¿A qué nos referimos con las creencias sociales y culturales que nos otorgan una serie de características por ser hombre o mujer?|Estereotipos de género|Roles de género|Gafas violetas|Indicadores de género
+S|¿A qué tipo de comunicación nos referimos cuando ésta se hace mediante el lenguaje de forma oral y manuscrita?|Comunicación no masiva|Difusión masiva|Comunicación multidireccional|La radio
+S|¿Cómo deben redactarse preferiblemente los objetivos?|En infinitivo.|En pasado.|En condicional.|Como exclamaciones.
+S|¿Cuál de las siguientes es una fuente documental?|Artículos e investigaciones|Bases de arqueología|Documentos no oficiales|Cualquier página de internet
+S|¿Cuál de las siguientes es una función de la evaluación?|Diagnóstica, Informativa, de rendición de cuentas y psicológica/sociológica|Justificar decisiones sin necesidad de evidencia|Repetir acciones sin analizar sus resultados|Elaborar informes sin considerar el contexto social
+S|¿Cuál de las siguientes no es una fase del proceso de diseño de evaluación de programas?|Recolectar datos sin usar las herramientas establecidas|Diseño de la evaluación|Seleccionar y preparar herramientas para la recopilación de la información|Analizar la información, transformando los datos recopilados en documentos manejables y significativos para respaldar nuestro juicio
+S|¿Cuál de los siguientes es un paso para abordar el análisis de la realidad?|Análisis de los datos recogidos, evaluaciones y, si es necesario abordar la situación, una investigación específica, sistematización de datos recogiendo necesidades y recursos|Aplicar directamente una solución sin conocer el contexto|Elaborar un informe final sin recoger datos previos|Realizar entrevistas sin tener en cuenta los recursos disponibles
+S|¿Cuál de los siguientes no es un punto de la memoria o informe de evaluación?|Cuestionario|Introducción|Descripción de lo realizado|Valoración de las fortalezas y debilidades
+S|¿Cuál de los siguientes son los indicadores de exclusión que presenta FOESSA (2011)?|Económico, político, social y psicológico.|Económico, político y psicológico.|Económico, social y psicológico|Económico, político y social.
+S|¿Cuál es el valor estadístico que representa el dato que más se repite?|Moda.|Media.|Mediana.|Medianía
+S|¿Cuál es la cuarta fase del diseño de la intervención o proyecto de intervención?|Redacción final|Búsqueda de información|Conclusiones|Planteamiento de objetivos
+S|¿Cuál es un mecanismo de equilibrio entre estabilidad y progreso de las sociedades?|Pluralidad y diversidad|Desigualdad|Individualismo|Comportamientos sexistas
+S|¿De qué estamos hablando cuando nos referimos a la percepción con la que una persona se identifica con un sexo y/o género?|Identidad de género|Identidad sexual|Identidad laboral|Identidad personal
+S|¿Qué concepto describe la barrera invisible que dificulta el acceso de las mujeres a puestos directivos?|Techo de cristal.|Brecha salarial.|Mandato de género.|Estereotipo de género.
+S|¿Qué criterio es vital para que un análisis de la realidad tenga perspectiva de género?|Tener información separada por sexo.|Solo entrevistar mujeres.|No usar estadísticas.|Ignorar los recursos ociosos.
+S|¿Qué documento público compromete a la institución con la calidad del servicio prestado?|Mapa de procesos.|Manual de calidad.|Carta de servicios.|Informe de seguimiento.
+S|¿Qué es la "metaevaluación"?|Evaluar la propia evaluación.|Evaluar el impacto final.|Evaluar a los trabajadores.|Evaluar a los financiadores.
+S|¿Qué herramienta permite la distribución de información de forma casi universal y en tiempo real?|Internet|Prensa|Noticias|El correo postal
+S|¿Qué ideología considera a la mujer como un ser inferior en todos los aspectos con respecto al hombre?|Machismo|Feminismo|Hembrismo|Patriarcado
+S|¿Qué indican las "raíces" en la técnica del árbol de problemas?|Las causas.|El problema principal.|Los efectos.|Los recursos ociosos.
+S|¿Qué institución recoge los datos demográficos en España?|Instituto Nacional de Estadística|Instituto Nacional de Estudios|Institución Nacional de Estadística|Ministerio de interior
+S|¿Qué neologismo es utilizado para referirse a una postura que legitima el menosprecio y los ataques hacia los hombres?|Hembrismo|Feminismo|Machismo|Patriarcado
+S|¿Qué nombre recibe la identidad de género de personas que identifican su género con el que se le asignó al nacer?|Cisgénero|Agénero|No binarias|Transgénero
+S|¿Qué son los artículos y estudios científicos?|Documentos que presentan resultados de investigaciones rigurosas, con base teórica y metodológica, que contribuyen al conocimiento en un área específica|Textos narrativos que relatan experiencias sin necesidad de evidencia ni análisis crítico|Informes institucionales sin revisión ni respaldo académico|Opiniones personales publicadas en redes sociales sobre temas sociales.
+S|¿Qué tres aspectos hay que tener en cuenta con respecto a la perspectiva de género en el diseño y ejecución del plan de comunicación?|Los contenidos, los valores y el lenguaje|La edad, el nivel educativo y el estilo de vida de las personas destinatarias.|El presupuesto disponible, el tipo de soporte y el número de participantes|El formato del mensaje, el idioma y la duración de la campaña
+S|Cuál de las siguientes no es una técnica cuantitativa:|Grupos de discusión|Test psicométricos|Encuestas|Técnicas sociométricas
+S|Cuando hablamos de 'Responsabilidad Social Corporativa (RSC), nos referimos a:|Las aportaciones a través de las cuales procura colaborar con una sociedad sostenible y solidaria|Donativos|La financiación propia de la empresa|La estrategia de marketing para mejorar la imagen de marca
+S|El conjunto de actividades que se lleva a cabo de manera formal u organizada y que tiene como objetos principales satisfacer y responder a las necesidades sociales se conoce como|Intervención social|Intervención socioeducativa|Intervención adaptada|Intervención social y laboral
+S|El conjunto de técnicas, conceptos, procedimientos y valores que comparten un grupo de científicos para comprender el mundo, se denomina:|Paradigmas|Método de investigación|Métodos experimentales|Indicadores.
+S|El logotipo forma parte de...|La imagen.|El mensaje.|La línea de contenidos.|Acciones de difusión
+S|En la primera fase destinada a sentar las bases del proyecto (el diagnóstico), ¿cuántos son los pasos a seguir?|Nueve|Ocho|Seis|Diez
+S|En los niveles de planificación, ¿a qué nivel corresponde la "planificación operativa"?|Proyecto.|Plan.|Programa.|Política.
+S|Entre los mecanismos de equilibrio entre estabilidad y progreso de las sociedades ¿cuál de ellos es obligatorio y su sanción es coercitiva?|Leyes|Tradiciones|Costumbres|Identidad
+S|Existen una serie de mecanismos a través de los que se desarrolla el equilibrio entre estabilidad y progreso de las sociedades, uno de estos mecanismos es|Identidad|Equidad|Legitimación pública y social|Promoción
+S|La fundamentación de un proyecto tiene como uno de sus puntos "Contexto de la intervención":|Características del lugar de la intervención, aspectos relevantes.|Se introducen datos generales y situación de la población.|Síntesis de lo realizado, resaltando necesidades y recursos.|Recursos a emplear, disponibles y a conseguir.
+S|Los datos sobre la población recogidos en censos se denominan:|Datos demográficos.|Datos iconográficos.|Datos documentales privados.|Datos indirectos.
+S|Para ver la relación entre los distintos datos, podemos ayudarnos de algunos sistemas como:|A y B son correctas|Análisis DAFO|Técnica del árbol de problemas|Análisis de consecuencias
+S|Según Ander-Egg, la evaluación es una forma de:|Investigación social aplicada.|Opinión espontánea.|Trámite burocrático.|Cuantificación de datos.
+S|Señala las tres funciones de la publicidad:|Función informativa, Función persuasiva y Función económica|Función informativa, Función sensitiva y Función económica|Función formativa, Función sensitiva y Función económica|Función formativa, Función persuasiva y Función social
+S|Un logotipo es...|Es una imagen simbólica del objeto anunciado|Un video explicativo acerca del objeto anunciado|Una valla publicitaria acerca del objeto anunciado|Un texto explicativo que describe los valores de una organización
+1|A qué principio de intervención social corresponde la siguiente definición: el objetivo de toda intervención social es que aquellas personas con las que se trabaja dejen de necesitar la intervención o la ayuda|Promoción|Equidad|Protección de necesidades|Participación
+1|Cuál de los siguientes elementos forma parte de la fundamentación en el proceso de planificación|Diagnóstico|Evaluación|Contenido|Recursos
+1|Cuál de los siguientes es un nivel de planificación|Programa|Ley|Costumbre|Método
+1|Cuál de los siguientes modelos explican la realidad|Modelos teóricos|Modelos organizativos|Modelos metodológicos|Modelos de gestión
+1|Cuál de los siguientes modelos metodológicos centra la atención en el contexto del grupo en el que se dan los problemas sociales|Método de grupo|Método de comunidad|Método individual|Método de caso
+1|Cuando elaboramos un proyecto de intervención social y lo implementamos es necesario valorarlo siguiendo una serie de criterios. Esta fase de la intervención social es conocida como|Evaluación de la intervención social|Valoración|Implementación del proyecto|Diseño de la intervención social
+1|Las normas sociales que se transmiten a través de la educación informal y formal y su sanción es coercitiva son|Leyes|Tradiciones|Hábitos|Costumbres
+2|¿Qué metáfora se utiliza para referirse a la toma de conciencia sobre las desigualdades de género?|Gafas violetas.|Lentes oscuras.|Espejo de Venus.|Filtro de equidad.
+2|A qué indicador nos referimos cuan o hablamos de porcentaje de mujeres en una determinada categoría respecto al total de mujeres|Índice de concentración de mujeres|Índice de feminidad|Índice de feminización|Índice de distribución
+2|A qué nos referimos con "elementos esenciales para analizar la realidad social"|Indicadores de género|Roles de género|Estereotipos de género|Igualdad real
+2|La percepción con la que una persona se identifica con un sexo y/o género se conoce como|Identidad de género|Rol de género|Persona agénero|Persona no binaria
+2|Qué ciencia es la que determina que el género es la interpretación cultural e histórica que cada sociedad elabora en torno a la diferenciación sexual|Antropología|Psicología|Ciencias sociales|Biología
+2|Qué nombre recibe la identidad de género de personas que no se identifican con ningún género|Agénero|No binarias|Transgénero|Cisgénero
+3|¿Cuál de las siguientes bases de datos es válida?|Google académico|Google|Wikipedia|Rincón del vago
+3|¿Qué es una fuente de información secundaria?|Información que ya ha sido procesada previamente.|Datos obtenidos directamente por encuesta.|Observación directa en el campo.|Entrevista personal.
+3|¿Qué factor del nivel Macro causa cambios en la manera de socializarnos actualmente?|El mundo de la información y TIC.|El presupuesto del barrio.|El mapa del pueblo.|La historia del grupo local.
+3|¿Qué fase de la recopilación documental implica eliminar documentos redundantes?|Segunda selección.|Primera selección.|Clasificación.|Síntesis.
+3|El nivel de análisis que estudia la realidad de una zona, barrio o pueblo se denomina:|Nivel Meso.|Nivel Macro.|Nivel Micro.|Nivel Local.
+3|En el proceso de análisis de la realidad, ¿cuál es el 10º paso?|Elaboración de la fundamentación.|Análisis de datos.|Recopilación de información.|Realización del diagnóstico.
+3|La probabilidad de que un documento sea válido y nos permita confiar en él es su:|Fiabilidad.|Validez.|Calidad.|Relevancia.
+4|¿Cuál es el método más usado en la investigación social dentro del paradigma positivista?|No experimental.|Experimental.|Cuasiexperimental.|Acción-participación.
+4|¿Para qué se utiliza la "hipótesis nula" en una investigación?|Para no orientar inconscientemente los resultados.|Para demostrar que algo es cierto.|Para ahorrar tiempo en el análisis.|Para evitar usar variables.
+4|¿Qué instrumento es característico de la técnica de la encuesta?|Cuestionario.|Diario de campo.|Guion de entrevista.|Registro anecdótico.
+4|¿Qué principio ético garantiza que no se publique la identidad de los participantes?|Confidencialidad.|Voluntariedad.|Información.|Pluralidad.
+4|¿Qué técnica pretende conocer las relaciones de afinidad dentro de un grupo?|Sociometría (sociograma).|Encuesta.|Test psicométrico.|Historia de vida.
+4|A qué nos referimos como procedimiento sistemático y ordenado que se lleva a cabo a la hora de realizar alguna operación:|Método|Herramienta|Técnica|Instrumento
+4|En qué método de investigación se tocan una o más situaciones, que se llaman variables en un entorno experimental controlado:|Métodos experimentales|Métodos cuasiexperimentales|Métodos no experimentales|Métodos etnográficos
+4|En un cuestionario, ¿qué es el "embudo de preguntas"?|Pasar de preguntas generales a concretas.|Preguntas que filtran a los usuarios.|Preguntas para aliviar tensión.|Usar preguntas abiertas y cerradas.
+5|¿Cuál es el cuarto nivel de los objetivos en una planificación?|Objetivos específicos.|Meta.|Objetivos generales.|Objetivos operativos.
+5|¿Qué criterio de diseño mide la capacidad de lograr resultados con los mínimos recursos?|Eficiencia.|Eficacia.|Viabilidad.|Factibilidad.
+5|¿Qué es un "recurso ocioso" en intervención social?|Capacidad o infraestructura infrautilizada.|Un gasto innecesario.|Personal sin formación.|Un local alquilado.
+5|¿Qué requisito de la redacción final implica usar oraciones impersonales o en 1ª persona del plural?|Lenguaje formal.|Rigurosidad.|Lenguaje inclusivo.|Aspectos formales.
+5|¿Qué técnica creativa busca ideas para agravar una situación para luego invertirlas?|Brainstorming inverso.|Lluvia de ideas.|Phillips 66.|Pool de ideas.
+5|¿Qué tipo de financiación privada proviene de empresas que buscan colaborar con la sociedad?|Responsabilidad Social Corporativa.|Subvenciones.|Donativos.|Crowdfunding.
+5|En el análisis DAFO, ¿qué son las "Fortalezas"?|Factores internos positivos.|Factores externos positivos.|Factores internos negativos.|Factores externos negativos.
+6|¿Cuál es la función persuasiva de la publicidad en proyectos sociales?|Influir en el comportamiento del receptor.|Dar a conocer el producto.|Vender material fungible.|Financiar los medios.
+6|¿Qué elemento de la imagen es breve, positivo, propositivo y veraz?|Eslogan o lema.|Nombre.|Logotipo.|Tipografía.
+6|¿Qué elemento del proceso de comunicación puede distorsionar el mensaje?|Ruidos o elementos distorsionadores.|Código.|Canal.|Retroalimentación.
+6|¿Qué técnica ayuda a identificar "duales aparentes" en el lenguaje?|Regla de inversión.|Análisis DAFO.|Metodología CIPP.|Lluvia de ideas.
+6|El anuncio o publicidad debe ser completamente funcional señalado tres notas:|Transparencia, confianza y participación|Confianza, llamativo y participación|Confianza, claridad y participación|Confianza, autoritario y participación
+6|Las acciones dirigidas a conseguir espacios gratuitos en los medios de comunicación utilizando algo destacable como reclamo se denominan...|Publicity.|Marketing guerrilla.|Virales.|Ice Bucket Challenge
+6|Las recomendaciones para un uso no sexista del lenguaje son un protocolo de:|La UNESCO.|El Consejo de Europa.|El Parlamento Europeo.|Comité de ministros
+6|Los Trípticos:|Folletos pequeños con portada, contraportada, solapa y tres páginas interiores|Hojas sencillas con texto e imágenes, barato y de repartición masiva|Folletos en cartulina doblada en dos, con portada y contraportada|Documentos electrónicos accesibles vía Internet
+7|¿Qué tipo de evaluación se realiza durante la ejecución para introducir cambios inmediatos?|Evaluación de resultados.|Evaluación de impacto.|Seguimiento y control (monitoreo).|Evaluación de transferencia.
+7|El ciclo de mejora continua en la gestión de la calidad se denomina:|Ciclo CIPP.|Ciclo FOESSA.|Ciclo PDCA.|Ciclo de Inversión.
+7|En el seguimiento y control del proyecto es un proceso de recopilación de información y evaluación sistemática para tomar de decisiones. Señala las cuatro acciones que se llevan a cabo:|Recogida de información sobre funcionamiento del proyecto, sistematización, interpretación y valoración de la información, toma de decisiones a partir de la evaluación anterior y llevar las decisiones tomadas|Recogida de información sobre funcionamiento del proyecto, toma de decisiones a partir de la evaluación anterior y llevar las decisiones tomadas|Recogida de información sobre funcionamiento del proyecto, sistematización, interpretación y valoración de la información, toma de decisiones a partir de la evaluación anterior.|Recogida de información sobre funcionamiento del proyecto, sistematización, interpretación y valoración de la información y llevar las decisiones tomadas
+7|En la fase de diagnóstico en una evaluación. Se lleva a cabo:|Entre la investigación real y antes de la formulación del proyecto. Se valora el contexto y la realidad en la que se quiere intervenir y se realiza un diagnóstico de necesidades de y con el grupo objetivo para orientar nuestra actuación.|Se utiliza para orientar el proceso de implementación del programa, con el fin de obtener información útil para realizar los ajustes apropiados en el proceso de implementación.|Desempeña un papel de apoyo a la hora de formular propuestas y proyectos y decidir su estructura.|Describir y evaluar los resultados de un programa de intervención, relacionándolos con metas y necesidades, para evaluar el valor del programa en su conjunto.
+7|Funciones de la evaluación según Calatayud Salom (2007):|Función informativa y de rendición de cuentas, diagnóstica, del proceso, de los resultados, de transferencia, de impacto.|Función informativa y de rendición de cuentas, diagnóstica, psicológica o sociopolítica y toma de decisiones y control administrativo.|Función informativa y de rendición de cuentas, de seguimiento y control, diagnóstica y psicológica o sociopolítica|Función informativa y de rendición de cuentas, diagnóstica y toma de decisiones y control administrativo.
+7|La estructura organizacional, planificación o estrategia, recursos disponibles, procesos y los procedimientos son elementos de:|El seguimiento de la evaluación|La evaluación|El sistema de gestión de calidad|La metaevaluación
+7|Tipos de evaluación según Stuffebeam y Skinfield (1989):|Evaluación de contexto, de entrada, de proceso y de producto.|Evaluación seguimiento y control, interna, del proyecto o programa con una mirada más amplia|Evaluación de resultados, de eficiencia, causales, culturales y de cambio|Evaluación diagnóstica, del proceso, de los resultados, de transferencia y de impacto
+2|¿A qué nos referimos con las creencias sociales y culturales que nos otorgan una serie de características por ser hombre o mujer?|Estereotipos de género|Roles de género|Gafas violetas|Indicadores de género
+5|¿Cómo deben redactarse preferiblemente los objetivos?|En infinitivo.|En pasado.|En condicional.|Como exclamaciones.
+4|¿Cuál es el valor estadístico que representa el dato que más se repite?|Moda.|Media.|Mediana.|Medianía
+2|¿Qué concepto describe la barrera invisible que dificulta el acceso de las mujeres a puestos directivos?|Techo de cristal.|Brecha salarial.|Mandato de género.|Estereotipo de género.
+3|¿Qué criterio es vital para que un análisis de la realidad tenga perspectiva de género?|Tener información separada por sexo.|Solo entrevistar mujeres.|No usar estadísticas.|Ignorar los recursos ociosos.
+7|¿Qué documento público compromete a la institución con la calidad del servicio prestado?|Mapa de procesos.|Manual de calidad.|Carta de servicios.|Informe de seguimiento.
+2|¿Qué ideología considera a la mujer como un ser inferior en todos los aspectos con respecto al hombre?|Machismo|Feminismo|Hembrismo|Patriarcado
+5|¿Qué indican las "raíces" en la técnica del árbol de problemas?|Las causas.|El problema principal.|Los efectos.|Los recursos ociosos.
+3|¿Qué institución recoge los datos demográficos en España?|Instituto Nacional de Estadística|Instituto Nacional de Estudios|Institución Nacional de Estadística|Ministerio de interior
+2|¿Qué nombre recibe la identidad de género de personas que identifican su género con el que se le asignó al nacer?|Cisgénero|Agénero|No binarias|Transgénero
+4|Cuál de las siguientes no es una técnica cuantitativa:|Grupos de discusión|Test psicométricos|Encuestas|Técnicas sociométricas
+1|El conjunto de actividades que se lleva a cabo de manera formal u organizada y que tiene como objetos principales satisfacer y responder a las necesidades sociales se conoce como|Intervención social|Intervención socioeducativa|Intervención adaptada|Intervención social y laboral
+6|El logotipo forma parte de...|La imagen.|El mensaje.|La línea de contenidos.|Acciones de difusión
+1|En los niveles de planificación, ¿a qué nivel corresponde la "planificación operativa"?|Proyecto.|Plan.|Programa.|Política.
+1|Existen una serie de mecanismos a través de los que se desarrolla el equilibrio entre estabilidad y progreso de las sociedades, uno de estos mecanismos es|Identidad|Equidad|Legitimación pública y social|Promoción
+5|La fundamentación de un proyecto tiene como uno de sus puntos "Contexto de la intervención":|Características del lugar de la intervención, aspectos relevantes.|Se introducen datos generales y situación de la población.|Síntesis de lo realizado, resaltando necesidades y recursos.|Recursos a emplear, disponibles y a conseguir.
+3|Los datos sobre la población recogidos en censos se denominan:|Datos demográficos.|Datos iconográficos.|Datos documentales privados.|Datos indirectos.
+7|Según Ander-Egg, la evaluación es una forma de:|Investigación social aplicada.|Opinión espontánea.|Trámite burocrático.|Cuantificación de datos.
+6|Señala las tres funciones de la publicidad:|Función informativa, Función persuasiva y Función económica|Función informativa, Función sensitiva y Función económica|Función formativa, Función sensitiva y Función económica|Función formativa, Función persuasiva y Función social
+7|¿Qué es la "metaevaluación"?|Evaluar a los trabajadores.|Evaluar la propia evaluación.|Evaluar el impacto final.|Evaluar a los financiadores.`;
+const E=`Estereotipos = creencias sociales y culturales sobre cómo “debe ser” un hombre o una mujer. Los roles son lo que se espera que hagan.
+La comunicación oral y escrita entre personas es no masiva. Difusión masiva = radio, TV, prensa.
+Los objetivos se redactan en infinitivo (“Fomentar…”, “Reducir…”) porque expresan una acción por lograr.
+Fuente documental fiable = artículos e investigaciones. Una web cualquiera o documentos no oficiales no lo son.
+Funciones de la evaluación: diagnóstica, informativa, de rendición de cuentas y psicológica/sociológica. Las otras son malas prácticas.
+Una fase del diseño siempre usa las herramientas ya establecidas. Recolectar datos sin ellas no es una fase.
+Para abordar el análisis de la realidad se analizan los datos, se evalúa y se sistematiza recogiendo necesidades y recursos. Las otras saltan el proceso.
+La memoria incluye introducción, descripción de lo realizado y valoración de fortalezas y debilidades. El cuestionario es un instrumento, no un apartado.
+FOESSA (2011): exclusión económica, política, social y psicológica (las cuatro dimensiones juntas).
+Moda = el dato que más se repite. Media = promedio y mediana = valor central.
+Según el temario, la cuarta fase del diseño es la redacción final (tras objetivos, información y conclusiones).
+Pluralidad y diversidad equilibran estabilidad y progreso. Desigualdad, individualismo y sexismo no.
+Identidad de género = percepción personal con la que alguien se identifica con un sexo o género.
+Techo de cristal = barrera invisible para llegar a puestos directivos. La brecha salarial es diferencia de sueldo.
+Perspectiva de género exige datos desagregados por sexo para comparar la situación de mujeres y hombres.
+Según la clave del test, el documento público que compromete con la calidad es el mapa de procesos.
+Metaevaluación = evaluar la propia evaluación (su calidad y validez), no a las personas ni el impacto.
+Internet distribuye información de forma casi universal y en tiempo real; prensa y correo postal no.
+Machismo = considera a la mujer inferior al hombre. Hembrismo es lo contrario y patriarcado es un sistema social.
+En el árbol de problemas: raíces = causas, tronco = problema central, ramas = efectos.
+El INE (Instituto Nacional de Estadística) recoge los datos demográficos en España. Las otras opciones no existen o no lo hacen.
+Hembrismo = neologismo para el menosprecio y ataque hacia los hombres. No es feminismo (igualdad).
+Cisgénero = identidad que coincide con el género asignado al nacer. Transgénero no coincide y agénero es ninguno.
+Artículos y estudios científicos = resultados de investigaciones rigurosas con base teórica y metodológica. Las demás carecen de rigor.
+Perspectiva de género en el plan de comunicación: contenidos, valores y lenguaje.
+Los grupos de discusión son una técnica cualitativa. Test, encuestas y sociometría son cuantitativas.
+RSC = aportaciones de la empresa para colaborar con una sociedad sostenible y solidaria, no solo marketing.
+Intervención social = actividades formales y organizadas para satisfacer necesidades sociales.
+Paradigma = conjunto de técnicas, conceptos, procedimientos y valores compartidos por una comunidad científica.
+El logotipo es parte de la imagen (identidad visual), no del mensaje.
+La fase de diagnóstico tiene nueve pasos.
+Niveles: política → plan → programa → proyecto. La planificación operativa es el proyecto.
+Las leyes son obligatorias y su sanción es coercitiva. Tradiciones y costumbres no obligan legalmente.
+Identidad es uno de los mecanismos de equilibrio entre estabilidad y progreso (según el temario).
+“Contexto de la intervención” = características del lugar de intervención y aspectos relevantes.
+Los datos recogidos en censos son demográficos.
+Para relacionar datos sirven el análisis DAFO y el árbol de problemas: A y B son correctas.
+Ander-Egg: la evaluación es una forma de investigación social aplicada.
+Tres funciones de la publicidad: informativa, persuasiva y económica.
+Un logotipo es una imagen simbólica del objeto anunciado.
+Promoción: el objetivo es que las personas dejen de necesitar la ayuda (autonomía).
+El diagnóstico forma parte de la fundamentación. La evaluación va al final del proceso.
+Niveles de planificación: política, plan, programa y proyecto. Ley, costumbre y método no lo son.
+Los modelos teóricos explican la realidad; los metodológicos dicen cómo intervenir.
+El método de grupo centra la atención en el contexto del grupo.
+La fase de valoración con criterios, tras implementar, es la evaluación de la intervención social.
+Leyes = normas con sanción coercitiva. Tradiciones, hábitos y costumbres no se sancionan legalmente.
+Gafas violetas = metáfora de la toma de conciencia de las desigualdades de género.
+Índice de concentración = porcentaje de mujeres en una categoría respecto al total de mujeres.
+Indicadores de género = elementos esenciales para analizar la realidad social.
+Identidad de género = percepción con la que una persona se identifica con un sexo/género.
+La antropología explica el género como interpretación cultural e histórica de la diferenciación sexual.
+Agénero = no se identifican con ningún género.
+Google académico es una base de datos válida; Wikipedia, Google y Rincón del vago no.
+Fuente secundaria = información ya procesada previamente por otros.
+A nivel macro, el mundo de la información y las TIC cambia cómo nos socializamos.
+En la recopilación documental, la segunda selección elimina documentos redundantes.
+Nivel meso = zona, barrio o pueblo. Macro es lo global y micro el individuo o grupo pequeño.
+El décimo paso del análisis de la realidad es elaborar la fundamentación.
+Fiabilidad = probabilidad de que el documento sea válido y podamos confiar en él.
+En el paradigma positivista el método más usado es el no experimental.
+La hipótesis nula se usa para no orientar inconscientemente los resultados.
+El cuestionario es el instrumento característico de la encuesta.
+Confidencialidad garantiza que no se publique la identidad de los participantes.
+La sociometría (sociograma) estudia las relaciones de afinidad en un grupo.
+Método = procedimiento sistemático y ordenado. Técnica e instrumento son más concretos.
+Los métodos experimentales manipulan variables en un entorno controlado.
+Embudo de preguntas = ir de lo general a lo concreto.
+Según la clave del test, el cuarto nivel son los objetivos específicos.
+Eficiencia = lograr resultados con los mínimos recursos. Eficacia = lograr el objetivo.
+Recurso ocioso = capacidad o infraestructura infrautilizada.
+Lenguaje formal = oraciones impersonales o en 1ª persona del plural.
+Brainstorming inverso: agravar la situación para luego invertir las ideas.
+La financiación privada de empresas que quieren colaborar con la sociedad es la RSC.
+Fortalezas (DAFO) = factores internos positivos.
+La función persuasiva busca influir en el comportamiento del receptor.
+El eslogan o lema es breve, positivo, propositivo y veraz.
+Los ruidos o elementos distorsionadores pueden distorsionar el mensaje.
+La regla de inversión ayuda a detectar los “duales aparentes” del lenguaje.
+Tres notas del anuncio funcional: transparencia, confianza y participación.
+Publicity = acciones para conseguir espacios gratuitos en los medios con un reclamo destacable.
+La UNESCO publicó las recomendaciones para un uso no sexista del lenguaje.
+Trípticos: folletos pequeños con portada, contraportada, solapa y tres páginas interiores.
+Según la clave del test, la evaluación durante la ejecución para cambios inmediatos es la de resultados.
+Según la clave del test, el ciclo de mejora continua se denomina CIPP.
+El seguimiento incluye cuatro acciones: recoger información, sistematizar/interpretar/valorar, decidir y llevar a cabo lo decidido.
+El diagnóstico se hace entre la investigación real y la formulación del proyecto, valorando contexto y necesidades.
+Funciones (Calatayud): informativa y de rendición de cuentas, diagnóstica, del proceso, de resultados, de transferencia y de impacto.
+Estructura, planificación, recursos, procesos y procedimientos son elementos del seguimiento de la evaluación.
+Stufflebeam: evaluación de contexto, entrada, proceso y producto (modelo CIPP).
+Estereotipos = creencias sociales y culturales sobre cómo “debe ser” un hombre o una mujer. Los roles son lo que se espera que hagan.
+Los objetivos se redactan en infinitivo (“Fomentar…”, “Reducir…”) porque expresan una acción por lograr.
+Moda = el dato que más se repite. Media = promedio y mediana = valor central.
+Techo de cristal = barrera invisible para llegar a puestos directivos. La brecha salarial es diferencia de sueldo.
+Perspectiva de género exige datos desagregados por sexo para comparar la situación de mujeres y hombres.
+Según la clave del test, el documento público que compromete con la calidad es el mapa de procesos.
+Machismo = considera a la mujer inferior al hombre. Hembrismo es lo contrario y patriarcado es un sistema social.
+En el árbol de problemas: raíces = causas, tronco = problema central, ramas = efectos.
+El INE (Instituto Nacional de Estadística) recoge los datos demográficos en España. Las otras opciones no existen o no lo hacen.
+Cisgénero = identidad que coincide con el género asignado al nacer. Transgénero no coincide y agénero es ninguno.
+Los grupos de discusión son una técnica cualitativa. Test, encuestas y sociometría son cuantitativas.
+Intervención social = actividades formales y organizadas para satisfacer necesidades sociales.
+El logotipo es parte de la imagen (identidad visual), no del mensaje.
+Niveles: política → plan → programa → proyecto. La planificación operativa es el proyecto.
+Identidad es uno de los mecanismos de equilibrio entre estabilidad y progreso (según el temario).
+“Contexto de la intervención” = características del lugar de intervención y aspectos relevantes.
+Los datos recogidos en censos son demográficos.
+Ander-Egg: la evaluación es una forma de investigación social aplicada.
+Tres funciones de la publicidad: informativa, persuasiva y económica.
+Según el PDF de U7, la respuesta correcta es Evaluar a los trabajadores (mientras que en el PDF del Semestral figura Evaluar la propia evaluación).`.split("\n");
+const T=[];
+const D=R.split("\n").map((l,i)=>{const a=l.split("|");const x=(T[i]||"").split("|");return{u:a[0],q:a[1],qx:x[0]||"",c:a[2],o:a.slice(2).map((t,k)=>({t,x:x[k+1]||""})),e:E[i]||""}});
+const $=id=>document.getElementById(id);
+let deck=[],known=0,total=0,cur=null,mode=1,done=false;
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(){const f=$("f").value;deck=sh(D.filter(x=>!f||x.u===f).slice());known=0;total=deck.length;$("done").style.display="none";$("game").style.display="block";next()}
+function stat(){$("p").style.width=(total?known/total*100:0)+"%";$("s1").textContent=(mode?"Vistas: ":"Aciertos: ")+known+" de "+total;$("s2").textContent="Pendientes: "+deck.length}
+function next(){stat();if(!deck.length){$("game").style.display="none";$("done").style.display="block";return}
+cur=deck[0];done=false;$("tg").textContent=cur.u==="S"?"Semestral":"Unidad "+cur.u;$("q").textContent=cur.q;$("qx").textContent=cur.qx;
+const box=$("os");box.innerHTML="";sh(cur.o.slice()).forEach(o=>{if(mode===1&&o.t!==cur.c)return;const b=document.createElement("button");b.className="o";b.dataset.t=o.t;b.appendChild(document.createTextNode(o.t));const s=document.createElement("div");s.className="x";s.textContent=o.x;b.appendChild(s);b.onclick=()=>pick(b,o.t);box.appendChild(b)});
+$("nx").style.display="none";$("ex").style.display="none";if(mode===1)reveal(null)}
+function reveal(sel){done=true;$("ex").textContent="Por qué: "+cur.e;$("ex").style.display="block";[...$("os").children].forEach(b=>{b.disabled=true;if(b.dataset.t===cur.c)b.classList.add("ok");else if(b===sel)b.classList.add("no")});$("nx").style.display="block";$("nx").focus()}
+function pick(b,t){if(done)return;reveal(b)}
+$("nx").onclick=()=>{if(!done)return;const c=deck.shift();
+if(mode===1){known++}else{const right=[...$("os").children].some(b=>b.classList.contains("no"));if(right){deck.splice(Math.min(3,deck.length),0,c)}else{known++}}
+next()};
+function setMode(m){mode=m;$("m1").classList.toggle("on",m===1);$("m2").classList.toggle("on",m===2);start()}
+$("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("f").onchange=start;
+start();
+</script></body></html>

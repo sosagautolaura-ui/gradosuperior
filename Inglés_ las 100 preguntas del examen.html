@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inglés: las 100 preguntas del examen</title>
+<style>
+:root{--bg:#eef2f8;--ink:#14213d;--mute:#5b6b88;--card:#fff;--line:#d3dcec;--ok:#12805c;--okb:#dff5ec;--no:#c2410c;--nob:#fde8df;--ac:#2347e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--ink:#eaf0ff;--mute:#93a3c4;--card:#18213a;--line:#2b3858;--ok:#4cd2a0;--okb:#123a30;--no:#ff9466;--nob:#41241a;--ac:#8aa4ff}}
+:root[data-theme="dark"]{--bg:#0e1424;--ink:#eaf0ff;--mute:#93a3c4;--card:#18213a;--line:#2b3858;--ok:#4cd2a0;--okb:#123a30;--no:#ff9466;--nob:#41241a;--ac:#8aa4ff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:600px;padding:18px 14px 32px}
+h1{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.9rem}
+.top{display:flex;gap:8px;margin-bottom:10px}
+select,.m{flex:1;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.m{cursor:pointer;font-weight:700;text-align:center}.m.on{border-color:var(--ac);color:var(--ac)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stats{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin-bottom:10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.tag{font-size:.8rem;color:var(--mute);margin-bottom:8px}
+.q{font-size:1.15rem;font-weight:700;margin-bottom:14px}
+.o{display:block;width:100%;text-align:left;padding:12px;margin-bottom:8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.x{font-weight:400;font-size:.86rem;color:var(--mute);margin-top:3px}.qx{font-size:.92rem;color:var(--mute);margin:-8px 0 14px}
+.o.ok{border-color:var(--ok);background:var(--okb);font-weight:700}
+.o.no{border-color:var(--no);background:var(--nob)}
+.o:disabled{cursor:default;opacity:1}
+#ex{display:none;margin:4px 0 10px;padding:12px;border-left:4px solid var(--ok);background:var(--okb);border-radius:8px;font-size:.95rem}
+#nx{width:100%;padding:14px;border-radius:10px;border:2px solid var(--ac);background:var(--ac);color:var(--card);font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#done{display:none;text-align:center;padding:30px 10px}#done h2{font-size:1.6rem;margin:0 0 8px}
+</style></head><body><main>
+<h1>Las 100 preguntas del examen</h1>
+<p class="sub">Pregunta completa + opciones. Si fallas en Test, la pregunta vuelve hasta que la aciertes.</p>
+<div class="top"><select id="f" aria-label="Unidad"><option value="">Todas</option><option value="S">Semestral</option><option value="1">U1</option><option value="2">U2</option><option value="3">U3</option><option value="4">U4</option><option value="5">U5</option><option value="6">U6</option></select>
+<button class="m on" id="m1">Estudiar</button><button class="m" id="m2">Test</button></div>
+<div class="bar"><i id="p"></i></div>
+<div class="stats"><span id="s1"></span><span id="s2"></span></div>
+<div id="game"><div class="card"><div class="tag" id="tg"></div><div class="q" id="q"></div><div class="qx" id="qx"></div><div id="os"></div><div id="ex"></div><button id="nx">Siguiente</button></div></div>
+<div id="done"><h2>¡Todas dominadas!</h2><p>Repítelo mañana para fijarlas y vuelve a hacer el Test sin mirar.</p></div>
+</main>
+<script>
+const R=`S|Choose the correct answer:|They are going to buy a new house.|I think it goes to snow tonight.|We are going travel to Rome next month.|She is go to study harder this semester.
+S|Choose the correct passive form of the sentence: “Shakespeare wrote Romeo and Juliet.”|Romeo and Juliet was written by Shakespeare.|Romeo and Juliet was wrote by Shakespeare.|Romeo and Juliet is written by Shakespeare.|Romeo and Juliet written by Shakespeare.
+S|Choose the correct prepositions of place: “The keys are ___ the table, ___ the living room.”|on / in|in / on|at / under|over / at
+S|Choose the correct reported version of the command: “Don’t shout!”, the teacher said to us.|The teacher told us not to shout.|The teacher said to us don’t shout.|The teacher told us to not shouting.|The teacher told us to not shout.
+S|Choose the correct Second Conditional sentence:|If she knew the answer, she would tell you.|If she knew the answer, she will tell you.|If she knows the answer, she would tell you.|If she known the answer, she would tell you.
+S|Choose the correct sentence in the Past Simple tense:|We bought a new car last month.|She buyed a new car last month.|They did bought a new car last month.|I buy a new car last month.
+S|Choose the correct sentence using the verb To Be in the past tense:|They were excited about the trip.|You was very angry yesterday.|She weren’t at school.|I were the best student in my class.
+S|Choose the correct superlative adjective: “This is ___ book I have read this year!”|the best|the most best|the bestest|the goodest
+S|Choose the INCORRECT sentence:|You must to wear a uniform at school.|We should leave early to catch the train.|She might not come to the party tonight.|Can you help me with this heavy box?
+S|Choose the right answer:|They are my friends.|They be my friends.|They is my friends.|They am my friends.
+S|Choose the right relative pronoun below:|The book that I am reading is fascinating.|The man which stole my wallet has been caught.|The restaurant when we had dinner is very expensive.|The woman whose lives next door is a doctor.
+S|Choose the sentence with the most natural word order for the adverb of frequency:|He usually reads before bed.|He reads usually before bed.|He usually read before bed.|Usually he read before bed.
+S|Choose the WRONG sentence:|Has you got a new car?|She hasn’t got any sisters.|Do you have a pen?|We don’t have enough money.
+S|Choose the WRONG sentence:|She is late never for class.|They hardly ever go to the cinema.|I am always happy to see you.|We usually eat dinner at 8 pm.
+S|Complete using the Past Simple and the Past Continuous: “I ___ my homework when the lights ___ out.”|was doing / went|did / was going|doing / go|was doing / was going
+S|Complete using the Present Simple to talk about a future event: “The match ___ at 8:45 p.m. tonight.”|starts|starting|is start|start
+S|Complete with a suitable indefinite pronoun: “Is there ___ in the office?”|anyone|nowhere|everyone|everywhere
+S|Complete the sentence: “Before moving to the city, they ___ in a small village.”|used to live|use to live|was used to live|using to live
+S|Complete the sentence: “Have you ___ to Paris?”|ever been|never be|ever go|never went
+S|Complete the sentence: “He will text you as soon as he ___.”|arrives|will arrive|arriving|arrived
+S|Complete this sentence with a question tag: “She is a great singer, ___?”|isn’t she|doesn’t she|did she|hasn’t she
+S|Fill in the gap with the connector that expresses contrast: “It was raining heavily. ___, we decided to go for a walk.”|However|Therefore|Because|In addition
+S|Fill in the gap with the comparative of “far”: “The train station is ___ than the bus stop.”|further|farer|more far|farthest
+S|Find the correct sentence:|Is there any water in the glass?|There are some water in the glass.|Is there many waters in the glass?|There isn’t no water in the glass.
+S|Find the incorrect question:|Where you went last weekend?|How often do you visit your grandparents?|Why is she crying?|Who did you see at the party?
+S|Find the INCORRECT sentence:|I didn’t see no one at the park.|I didn’t see anyone at the park.|I saw no one at the park.|I saw someone at the park.
+S|Identify the sentence that correctly uses the imperative form:|Turn left at the corner.|You must turn left at the corner.|Should you turn left at the corner.|You are turning left at the corner.
+S|Pick the correct preposition of movement: “The dog ran ___ the tunnel.”|through|onto|between|at
+S|What is the most appropriate connector for adding information?|Furthermore|However|Although|Despite
+S|Which gerund form is correct?|Getting|Writeing|Lieing|Swiming
+S|Which is the right adjective?|The instructions were very confusing.|The instructions were very confused.|The instructions were very confuse.|The instructions were very confusion.
+S|Which of the following is NOT a use of the Present Continuous?|To express general truths and facts.|To describe actions happening right now.|To describe temporary situations.|To talk about fixed arrangements in the near future.
+S|Which of these indefinite pronouns refers to people?|Everyone|Nowhere|Nothing|Everything
+S|Which of these words is a possessive pronoun?|Ours|Your|My|Us
+S|Which option refers to reporting someone’s words indirectly, often with a change in verb tense?|Reported speech|Direct speech|Quotation speech|Passive speech
+S|Which quantifier can be used with both uncountable and countable nouns?|A lot of|Many|A few|Several
+S|Which quantifier would you use to express that an amount is NOT sufficient?|We don’t have enough chairs.|We have too many chairs.|We have a little chairs.|We have plenty of chairs.
+S|Which sentence correctly uses a stative verb?|She understands the problem.|I am knowing the answer.|We are believing you.|He is preferring tea to coffee.
+S|Which sentence is an example of the First Conditional?|If we leave now, we will catch the train.|If it snows, water freezes.|If I were you, I would apologize.|We go to the beach if it is sunny.
+S|Which sentence is correct?|I have too much work to do today.|I ate too many cake at the party.|There is too many noise in this room.|She gave me too much apples.
+1|Choose the correct option: “Please be quiet, the baby ___.”|is sleeping|sleep|slept|sleeping
+1|Choose the INCORRECT use of the Present Continuous:|To talk about finished actions in the past.|To talk about temporary situations.|To describe things happening at the moment of speaking.|To talk about fixed arrangements in the near future.
+1|Choose the right answer with the verb “To be”:|My parents are teachers.|My parents is teachers.|My parents am teachers.|My parents be teachers.
+1|Choose the right answer.|She has got two brothers.|She have got two brothers.|She hasn’t got no brothers.|She has get two brothers.
+1|Choose the sentence where the adverb of frequency is in the CORRECT position:|He is often tired after a long day.|He often is tired after a long day.|He is tired often after a long day.|Often he is tired after a long day.
+1|Which gerund form is spelled correctly?|Sitting|Lieing|Swiming|Makeing
+1|Which sentence correctly uses a stative verb?|This laptop belongs to my sister.|I am needing some water right now.|We are liking the new English teacher.|She is preferring to stay at home today.
+1|Which sentence means exactly the same as “She doesn’t have a car”?|She hasn’t got a car.|She don’t have got a car.|She doesn’t has a car.|She haven’t got a car.
+1|Which sentence is CORRECT in the Present Simple?|My brother doesn’t play basketball.|My brother don’t play basketball.|My brother doesn’t plays basketball.|My brother not play basketball.
+1|Which verb follows the spelling rules for third-person singular in Present Simple?|He flies|He watchs|He crys|He gos
+2|Choose the correct logical order of events using connectors:|First, we arrived at the restaurant. Next, we ate dinner. Finally, we went home.|Finally, we went home. Next, we ate dinner. First, we arrived at the restaurant.|Next, we arrived at the restaurant. First, we ate dinner. Finally, we went home.|First, we went home. Finally, we arrived at the restaurant. Next, we ate dinner.
+2|Choose the correct sentence to express preference:|She hates eating vegetables.|She enjoys to read novels before bedtime.|She likes read novels before bedtime.|She doesn’t mind to wake up early.
+2|Choose the correct sentence with some/any/no:|There isn’t any water in the bottle.|There is any water in the bottle.|Is there some water in the bottle?|There aren’t no water in the bottle.
+2|Choose the correct wh-question.|Why is she crying?|Why she is crying?|Is she why crying?|Why crying is she?
+2|Complete the sentence: “My birthday is ___ December.”|in|on|at|by
+2|Find the CORRECT question.|What time does the movie start?|What time the movie starts?|What time do the movie start?|What time is the movie start?
+2|Find the INCORRECT sentence.|I don’t have no time to finish this.|I have no time to finish this.|I don’t have any time to finish this.|Do you have any time to finish this?
+2|What is an appropriate connector for adding information?|In addition|However|Therefore|Instead
+2|What is the correct question to express quantity for uncountable nouns?|How much sugar do you need?|How many sugar do you need?|How often sugar do you need?|How sugar do you need?
+2|Which of these words is a possessive pronoun?|Mine|My|He|Us
+3|Choose the correct preposition of place: “The shoes are ___ the bed.”|under|between|next|in front
+3|Choose the correct question tag: “You are Spanish, ___?”|aren’t you|are you|don’t you|isn’t it
+3|Choose the correct question tag: “He didn’t go to the party, ___?”|did he|didn’t he|does he|will he
+3|Choose the CORRECT sentence in the Past Continuous tense.|She was studying at 8 p.m.|She was study at 8 p.m.|She were studying at 8 p.m.|She studying at 8 p.m.
+3|Choose the correct sentence using the verb To Be in the past tense.|We were very happy with the results.|We was very happy with the results.|They wasn’t at the party.|She were at the hospital.
+3|Complete the sentence correctly (Past Simple vs Past Continuous):|I was walking in the park when I saw an old friend.|I walked in the park when I was seeing an old friend.|I was walking in the park when I was seeing an old friend.|I walked in the park when I saw an old friend.
+3|Complete the sentence in the Present Perfect Simple tense:|I have never been to Paris.|I have never was to Paris.|I have never were to Paris.|I have never be to Paris.
+3|Complete using Present Perfect and Past Simple: “She ___ in Madrid in 2010, but she ___ there since then.”|lived / hasn’t lived|has lived / didn’t live|lived / didn’t lived|lives / hasn’t lived
+3|Complete this sentence: “I ___ eat a lot of sweets when I was a child.”|used to|use to|was used to|am used to
+3|Which of the following questions in the Past Simple is correct?|Did you go to the concert last night?|Did you went to the concert last night?|Were you go to the concert last night?|Do you went to the concert last night?
+4|Choose the correct form of the future simple: “I think people ___ on Mars in the future.”|will live|will to live|are living|is going to live
+4|Choose the correct imperative sentence:|Don’t open the window!|You not open the window!|Doesn’t open the window!|Not to open the window!
+4|Choose the correct sentence using the future perfect tense:|I will have finished reading this book by tomorrow.|I will have finish reading this book by tomorrow.|I will finish reading this book by tomorrow.|I have finished reading this book by tomorrow.
+4|Choose the correct superlative adjective: “This is ___ restaurant in the whole city.”|the worst|the badest|the worse|the most bad
+4|Complete with the correct comparative: “My current job is ___ than my previous one.”|more stressful|most stressful|stressfuller|stressful
+4|Fill in the gap with the correct option to express purpose: “I went to the supermarket ___ buy some milk.”|to|for|in order|so that
+4|Pick the correct preposition of movement: “He ran ___ the tunnel to escape the rain.”|through|across|over|along
+4|Select the correct sentence using the present simple for scheduled events:|The plane leaves at 9 PM tonight.|The plane is leaving at 9 PM tonight.|The plane will leave at 9 PM tonight.|The plane leave at 9 PM tonight.
+4|Use the correct verb form after verbs of preference: “She enjoys ___ in the sea during summer.”|swimming|swim|to swimming|to swim
+4|Which of these is an irregular comparative adjective?|farther|happier|bigger|slower
+5|Choose the correct adjective: “The instructions for this new smart TV are very ___. I don’t understand them at all.”|confusing|confused|confuse|confusingly
+5|Choose the correct answer:|The woman whose car was stolen is talking to the police.|The woman who car was stolen is talking to the police.|The woman which car was stolen is talking to the police.|The woman that car was stolen is talking to the police.
+5|Choose the correct relative pronoun: “That is the hospital ___ I was born.”|where|which|when|who
+5|Choose the correct relative pronoun: “The man ___ lives next door is a famous actor.”|who|which|where|whose
+5|Choose the correct Second conditional sentence:|If I won the lottery, I would buy an island.|If I won the lottery, I will buy an island.|If I win the lottery, I would buy an island.|If I would win the lottery, I bought an island.
+5|Complete correctly: “I can’t finish this soup because there is ___ salt in it.”|too much|too many|enough|very many
+5|Complete with the correct demonstrative: “Look at ___ birds in the sky over there!”|those|this|these|that
+5|What sentence follows the Third conditional structure?|If they had trained harder, they would have won the match.|If they had trained harder, they would won the match.|If they trained harder, they would have won the match.|If they had trained harder, they will have won the match.
+5|Which is the right quantifier?|The soup is too hot to eat.|The soup is too much hot to eat.|The soup is a lot hot to eat.|The soup is enough hot to eat.
+5|Which sentence uses the adjective correctly?|This movie is very boring.|I am very boring with this movie.|This movie is very bored.|I am very boringly with this movie.
+6|Choose the correct passive form of: “The children broke the window”.|The window was broken by the children.|The window is broken by the children.|The window broke the children.|The window was break by the children.
+6|Choose the correct reported speech: John said: “I am tired today”.|John said that he was tired that day.|John said that he was tired today.|John said that he is tired that day.|John says that he is tired today.
+6|Choose the correct sentence.|We don’t have much time left.|We don’t have many time left.|We don’t have a few time left.|We don’t have a lot time left.
+6|The agent in the passive voice is introduced by the preposition:|by|for|from|of
+6|Which indefinite pronoun refers to ALL people?|Everyone|Anybody|Nobody|Someone
+6|Which modal verb expresses ability in the present?|Can|Must|Should|Might
+6|Which of these indefinite pronouns refers to a place?|Everywhere|Someone|Anything|Nothing
+6|Which sentence correctly uses a modal verb?|You should see a doctor.|She must to finish the report today.|He cans speak three languages.|They might goes to the party.
+6|Which sentence is an example of direct speech?|“I will help you,” she promised.|She promised that she would help me.|She said me to help.|She told me that she will help me.
+6|Which sentence uses the Saxon genitive correctly?|David and Sarah’s car is parked outside.|David’s and Sarah’s car is parked outside.|David and Sarahs’ car is parked outside.|Davids’ and Sarah’s car is parked outside.`;
+const E=`Planes con intención: going to + verbo base. Las otras: “goes to snow” no existe, falta “to” en “going travel”, y “is go” está mal.
+Pasiva = be + participio. Pasado → was + written. “wrote” es pasado (no participio), “is” cambia el tiempo y la última no tiene verbo.
+“on” para superficies (la mesa) e “in” para espacios cerrados (el salón). at/under/over no encajan.
+Órdenes en indirecto: told + objeto + not to + verbo base. Las otras mezclan “said to” con el imperativo directo o usan -ing.
+2º condicional: if + pasado, would + base. “will” es 1º condicional, “knows” es presente y “known” es participio.
+buy es irregular: bought. “buyed” no existe, con “did” el verbo va en base y “buy” es presente.
+To be en pasado: I/he/she/it = was, you/we/they = were. “They were” es la única que concuerda.
+Superlativo irregular de good: the best. “most best”, “bestest” y “goodest” no existen.
+Los modales (must, should, might, can) van con verbo base SIN “to”. “must to wear” está mal.
+They + are. “be”, “is” y “am” no concuerdan con they.
+that sirve para cosas. which no se usa con personas, when es tiempo (no lugar) y “whose lives” debería ser “who lives”.
+El adverbio va antes del verbo principal y con he hay que poner -s: usually reads. Las otras lo colocan mal o no ponen -s.
+Con he/she/it se usa has, no “has you”. Con you es “have you got”. Las otras son correctas.
+never va antes del adjetivo, tras to be: is never late. “late never” está mal. Las otras son correctas.
+Acción larga en Past Continuous (was doing) e interrupción en Past Simple (went). Las otras mezclan mal los tiempos.
+Present Simple para horarios y 3ª persona con -s: starts. starting, “is start” y start están mal.
+En preguntas se usa any-: anyone. nowhere/everywhere son lugares y everyone no encaja en una pregunta.
+used to + base = hábito en el pasado. “use to” sin -d está mal, “was used to” = estar acostumbrado y “using to” no existe.
+Present Perfect = have + participio (been) y ever en preguntas. never be / ever go / never went no encajan.
+Tras as soon as se usa presente para hablar del futuro: arrives. “will arrive” no se usa ahí.
+Frase positiva → tag negativo con el mismo verbo: is → isn’t she. doesn’t, did y hasn’t no coinciden con “is”.
+Contraste = However. Therefore indica consecuencia, Because causa e In addition añade información.
+far es irregular: further/farther. “farer” y “more far” no existen y farthest es superlativo.
+En preguntas, any + incontable en singular: any water. “some… are” y “many waters” están mal, y “isn’t no” es doble negación.
+Las preguntas necesitan auxiliar: Where did you go. “Where you went” no lo tiene.
+No existe la doble negación en inglés: “didn’t see no one” es incorrecto (didn’t see anyone / saw no one).
+Imperativo = verbo base sin sujeto. must es modal, “should you” es pregunta y “are turning” es continuo.
+through = a través (de un túnel). onto, between y at no tienen ese sentido.
+Para añadir información: Furthermore. However, although y despite expresan contraste.
+Se dobla la t: getting. writing (sin e), lying (ie→y) y swimming (doble m).
+Lo que causa el efecto lleva -ing: confusing. confused es la persona, confuse es verbo y confusion es sustantivo.
+Las verdades generales usan Present Simple, no Present Continuous. Las otras sí son usos del continuo.
+Everyone se refiere a personas. nowhere es lugar y nothing/everything son cosas.
+ours es posesivo (va solo). your y my son adjetivos posesivos y us es pronombre objeto.
+El estilo indirecto se llama reported speech (retrocede el tiempo verbal).
+a lot of vale para contables e incontables. many, a few y several solo con contables.
+enough = suficiente (en negativa, insuficiente). too many es exceso, “a little chairs” mezcla incontable con contable y plenty es mucho.
+understand es verbo estativo (no se usa en continuo). know, believe y prefer tampoco llevan -ing.
+1º condicional: if + presente, will + base. “If it snows… freezes” es 0, “If I were you” es 2º y la última es 0.
+work es incontable → too much. cake, noise y apples fallan: too many (contables) o too much (incontables).
+Ahora mismo = Present Continuous: is sleeping. sleep, slept y sleeping no llevan “is”.
+El continuo no se usa para acciones terminadas en el pasado (eso es Past Simple).
+parents es plural → are. is y am no concuerdan y “be” no se conjuga así.
+she + has got. “have” no concuerda, “hasn’t got no” es doble negación y “get” no es correcto.
+Tras to be, el adverbio va después: is often tired. Las demás lo colocan mal.
+Se dobla la t: sitting. lying (ie→y), swimming (doble m) y making (quita la e).
+belong es estativo (no admite -ing). needing, liking y preferring no se usan en continuo.
+doesn’t have = hasn’t got. “don’t”, “doesn’t has” y “haven’t” no concuerdan con she.
+Con doesn’t el verbo va en base: doesn’t play. don’t con he, “plays” tras doesn’t y “not” sin auxiliar están mal.
+Consonante + y → ies: flies. watchs → watches, crys → cries, gos → goes.
+Orden cronológico: First, Next, Finally. Las demás los ponen desordenados.
+hate + -ing expresa preferencia. enjoy y mind llevan -ing, y like read está mal sin to/-ing.
+En negativas se usa any: isn’t any water. “is any” no va en afirmativa, “some” en pregunta no encaja y “aren’t no” es doble negación.
+Wh + auxiliar + sujeto: Why is she crying? Las demás cambian el orden.
+Con meses se usa in. on es para días, at para horas.
+Necesita auxiliar does: What time does the movie start? Las demás no lo usan bien.
+“don’t have no” es doble negación, incorrecto. Las otras tres son correctas.
+In addition añade información. However es contraste, Therefore consecuencia e Instead alternativa.
+sugar es incontable → how much. “how many” es para contables y las otras no son preguntas de cantidad.
+Mine es posesivo (va solo). My es adjetivo, He pronombre sujeto y Us pronombre objeto.
+under = debajo de la cama. between, next e in front no encajan con bed.
+Positiva → tag negativo con el mismo verbo: are → aren’t you. “are you” sería para frases negativas.
+Negativa → tag positivo con el mismo auxiliar: did he. didn’t he repite la negación.
+Past Continuous = was/were + -ing: was studying. “was study”, “were” con she y sin “was” están mal.
+we → were. “We was”, “They wasn’t” y “She were” no concuerdan.
+was walking (acción larga) + saw (interrupción). Las otras ponen mal el continuo en la interrupción.
+Present Perfect = have + participio de be: been. was, were y be no son el participio.
+2010 → Past Simple (lived). since then → Present Perfect (hasn’t lived). Las otras mezclan mal los tiempos.
+used to + base = hábito pasado. “use to” sin -d, “was used to” y “am used to” significan estar acostumbrado.
+Past Simple en pregunta: did + verbo base. “Did you went” tiene dos pasados y las otras no usan did.
+Predicción → will + base: will live. “will to live” y “is going to live” (aquí no se usa) están mal.
+Imperativo negativo = Don’t + base. Las demás no son imperativos correctos.
+Future Perfect = will have + participio: finished. “finish” no es participio y las otras son otros tiempos.
+bad es irregular: bad → worse → the worst. “badest” y “most bad” no existen y “worse” es comparativo.
+Adjetivos largos → more + adjetivo: more stressful. “most” es superlativo y “stressfuller” no existe.
+Propósito con verbo: to + base. for va con sustantivo/-ing, in order necesita to y so that va con una oración.
+through = a través del túnel. across, over y along no encajan con túnel.
+Present Simple para horarios (con -s): leaves. Las otras no son la forma de horario fijo.
+enjoy + -ing: swimming. swim, to swim y to swimming son incorrectos.
+far → farther es irregular. happier, bigger y slower son comparativos regulares.
+Lo que causa el efecto lleva -ing: confusing. confused describe a la persona; confuse y confusingly no encajan.
+whose indica posesión (su coche). who/which/that no sirven para expresarla.
+where para lugares. which es cosas, when es tiempo y who personas.
+who para personas. which es cosas, where lugar y whose posesión.
+2º condicional: if + pasado, would + base. Las demás mezclan tiempos.
+salt es incontable → too much. too many es para contables y enough/very many no encajan.
+those = plural y lejos. this/that son singular y these es plural y cerca.
+3º condicional: if + had + participio, would have + participio. Las otras usan formas incorrectas.
+too + adjetivo: too hot. “too much hot”, “a lot hot” y “enough hot” están mal.
+La película causa aburrimiento → boring. bored describe a una persona y las otras son incorrectas.
+Pasiva en pasado: was + participio (broken) + by. is cambia el tiempo, “broke” no es participio y “break” no es participio.
+En indirecto retrocede: am → was, today → that day. Las otras no retroceden o mantienen today.
+time es incontable → much (en negativa). many/a few son para contables y “a lot time” falta of.
+El agente de la pasiva se introduce con by. for, from y of no.
+Everyone = todas las personas. Anybody, Nobody y Someone no significan “todos”.
+Can expresa habilidad. Must = obligación, Should = consejo y Might = posibilidad.
+Everywhere = en todas partes (lugar). Someone, Anything y Nothing no son de lugar.
+should + base. “must to”, “cans” y “might goes” están mal.
+El estilo directo lleva las palabras exactas entre comillas. Las demás son indirecto.
+Si el coche es de los dos, solo el último nombre lleva ’s. Las otras suponen dos coches o van mal escritas.`.split("\n");
+const T=`Elige la respuesta correcta:|Van a comprar una casa nueva.|Creo que nieva esta noche.|Vamos a viajar a Roma el mes que viene.|Ella va a estudiar más este semestre.
+Elige la forma pasiva de “Shakespeare escribió Romeo y Julieta.”|Romeo y Julieta fue escrita por Shakespeare.|Romeo y Julieta fue escribió por Shakespeare.|Romeo y Julieta es escrita por Shakespeare.|Romeo y Julieta escrita por Shakespeare.
+Elige las preposiciones de lugar: “Las llaves están ___ la mesa, ___ el salón.”|sobre / en|en / sobre|en (un punto) / debajo de|encima de / en (un punto)
+Elige la forma indirecta de la orden “¡No gritéis!”, nos dijo el profesor.|El profesor nos dijo que no gritáramos.|El profesor nos dijo “no grites”.|El profesor nos dijo no gritando.|El profesor nos dijo no gritar.
+Elige el segundo condicional correcto:|Si ella supiera la respuesta, te la diría.|Si ella supiera la respuesta, te la dirá.|Si ella sabe la respuesta, te la diría.|Si ella sabido la respuesta, te la diría.
+Elige la frase correcta en Past Simple:|Compramos un coche nuevo el mes pasado.|Ella compró un coche nuevo el mes pasado.|Ellos compraron un coche nuevo el mes pasado.|Compro un coche nuevo el mes pasado.
+Elige la frase correcta con el verbo To Be en pasado:|Ellos estaban emocionados con el viaje.|Estabas muy enfadado ayer.|Ella no estaba en el colegio.|Yo era el mejor estudiante de mi clase.
+Elige el superlativo: “Este es ___ libro que he leído este año.”|el mejor|el más mejor|el mejorísimo|el buenísimo
+Elige la frase INCORRECTA:|Debes llevar uniforme en el colegio.|Deberíamos salir pronto para coger el tren.|Puede que ella no venga a la fiesta esta noche.|¿Puedes ayudarme con esta caja pesada?
+Elige la respuesta correcta:|Ellos son mis amigos.|Ellos sean mis amigos.|Ellos es mis amigos.|Ellos soy mis amigos.
+Elige el pronombre relativo correcto:|El libro que estoy leyendo es fascinante.|El hombre que robó mi cartera ha sido atrapado.|El restaurante cuando cenamos es muy caro.|La mujer cuyas vive al lado es doctora.
+Elige la frase con el orden más natural del adverbio de frecuencia:|Normalmente él lee antes de dormir.|Él lee normalmente antes de dormir.|Normalmente él leer antes de dormir.|Normalmente él leer antes de dormir (orden incorrecto).
+Elige la frase INCORRECTA:|¿Tú has un coche nuevo?|Ella no tiene hermanas.|¿Tienes un bolígrafo?|No tenemos suficiente dinero.
+Elige la frase INCORRECTA:|Ella es tarde nunca a clase.|Ellos casi nunca van al cine.|Siempre estoy feliz de verte.|Normalmente cenamos a las 8 de la tarde.
+Completa con Past Simple y Past Continuous: “Yo ___ mis deberes cuando las luces ___.”|hacía / se apagaron|hice / iba|haciendo / ir|hacía / iba
+Completa con el Present Simple para un evento futuro: “El partido ___ a las 8:45 de esta noche.”|empieza|empezando|es empezar|empiezan
+Completa con un pronombre indefinido: “¿Hay ___ en la oficina?”|alguien|en ningún sitio|todos|en todas partes
+Completa: “Antes de mudarse a la ciudad, ellos ___ en un pueblo pequeño.”|solían vivir|usar vivir|estaba acostumbrado a vivir|usando vivir
+Completa: “¿Has ___ a París?”|alguna vez estado|nunca ser|alguna vez ir|nunca fue
+Completa: “Te escribirá en cuanto ___.”|llegue|llegará|llegando|llegó
+Completa con una question tag: “Ella es una gran cantante, ¿___?”|¿no es así?|¿no hace?|¿lo hizo?|¿no ha?
+Completa con el conector de contraste: “Llovía muy fuerte. ___, decidimos dar un paseo.”|Sin embargo|Por lo tanto|Porque|Además
+Completa con el comparativo de “far”: “La estación está ___ que la parada de autobús.”|más lejos|(no existe)|más lejos (forma incorrecta)|la más lejana
+Encuentra la frase correcta:|¿Hay agua en el vaso?|Hay algo de agua en el vaso (forma incorrecta).|¿Hay muchas aguas en el vaso?|No hay nada de agua en el vaso (doble negación).
+Encuentra la pregunta incorrecta:|¿Dónde tú fuiste el fin de semana pasado?|¿Con qué frecuencia visitas a tus abuelos?|¿Por qué está llorando?|¿A quién viste en la fiesta?
+Encuentra la frase INCORRECTA:|No vi a nadie en el parque (doble negación).|No vi a nadie en el parque.|No vi a nadie en el parque.|Vi a alguien en el parque.
+Identifica la frase con imperativo:|Gira a la izquierda en la esquina.|Debes girar a la izquierda en la esquina.|¿Deberías girar a la izquierda en la esquina?|Estás girando a la izquierda en la esquina.
+Elige la preposición de movimiento: “El perro corrió ___ el túnel.”|a través de|sobre (hacia)|entre|en
+¿Cuál es el conector más apropiado para añadir información?|Además|Sin embargo|Aunque|A pesar de
+¿Qué forma de gerundio es correcta?|Consiguiendo (getting)|Escribiendo (mal escrito)|Tumbándose (mal escrito)|Nadando (mal escrito)
+¿Cuál es el adjetivo correcto?|Las instrucciones eran muy confusas.|Las instrucciones estaban muy confundidas.|Las instrucciones eran muy confundir.|Las instrucciones eran muy confusión.
+¿Cuál NO es un uso del Present Continuous?|Expresar verdades generales y hechos.|Describir acciones que ocurren ahora mismo.|Describir situaciones temporales.|Hablar de planes fijos en el futuro cercano.
+¿Qué pronombre indefinido se refiere a personas?|Todos / todo el mundo|En ningún sitio|Nada|Todo
+¿Cuál de estas palabras es un pronombre posesivo?|Nuestro (el nuestro)|Tu|Mi|Nos
+¿Qué opción se refiere a contar indirectamente lo que dijo alguien, cambiando el tiempo verbal?|Estilo indirecto|Estilo directo|Estilo de cita|Voz pasiva
+¿Qué cuantificador sirve para incontables y contables?|Mucho/a(s)|Muchos (solo contables)|Unos pocos|Varios
+¿Qué cuantificador usarías para decir que una cantidad NO es suficiente?|No tenemos suficientes sillas.|Tenemos demasiadas sillas.|Tenemos un poco sillas.|Tenemos sillas de sobra.
+¿Qué frase usa bien un verbo estativo?|Ella entiende el problema.|Estoy sabiendo la respuesta.|Te estamos creyendo.|Él está prefiriendo el té al café.
+¿Qué frase es un primer condicional?|Si salimos ahora, cogeremos el tren.|Si nieva, el agua se congela.|Si yo fuera tú, me disculparía.|Vamos a la playa si hace sol.
+¿Qué frase es correcta?|Tengo demasiado trabajo hoy.|Comí demasiadas tarta en la fiesta.|Hay demasiados ruido en esta sala.|Ella me dio demasiado manzanas.
+Elige la opción: “Por favor, silencio, el bebé ___.”|está durmiendo|duerme|durmió|durmiendo
+Elige el uso INCORRECTO del Present Continuous:|Hablar de acciones terminadas en el pasado.|Hablar de situaciones temporales.|Describir lo que ocurre en el momento de hablar.|Hablar de planes fijos en el futuro cercano.
+Elige la respuesta con “To be”:|Mis padres son profesores.|Mis padres es profesores.|Mis padres soy profesores.|Mis padres ser profesores.
+Elige la respuesta correcta.|Ella tiene dos hermanos.|Ella tienen dos hermanos.|Ella no tiene ningún hermano (doble negación).|Ella consigue dos hermanos.
+Elige la frase con el adverbio de frecuencia en la posición CORRECTA:|Él está a menudo cansado después de un día largo.|Él a menudo está cansado después de un día largo.|Él está cansado a menudo después de un día largo.|A menudo él está cansado después de un día largo.
+¿Qué gerundio está bien escrito?|Sentándose|Tumbándose (mal escrito)|Nadando (mal escrito)|Haciendo (mal escrito)
+¿Qué frase usa bien un verbo estativo?|Este portátil pertenece a mi hermana.|Estoy necesitando agua ahora mismo.|Nos está gustando la nueva profesora.|Ella está prefiriendo quedarse en casa hoy.
+¿Qué frase significa lo mismo que “Ella no tiene coche”?|Ella no tiene coche.|Ella no tienen coche.|Ella no tiene coche (forma incorrecta).|Ella no tenemos coche.
+¿Qué frase es CORRECTA en Present Simple?|Mi hermano no juega al baloncesto.|Mi hermano no juegan al baloncesto.|Mi hermano no juegas al baloncesto.|Mi hermano no juega al baloncesto (sin auxiliar).
+¿Qué verbo sigue la ortografía de la 3ª persona en Present Simple?|Él vuela|Él mira (mal escrito)|Él llora (mal escrito)|Él va (mal escrito)
+Elige el orden lógico de los hechos con conectores:|Primero, llegamos al restaurante. Después, cenamos. Por último, volvimos a casa.|Por último, volvimos a casa. Después, cenamos. Primero, llegamos al restaurante.|Después, llegamos al restaurante. Primero, cenamos. Por último, volvimos a casa.|Primero, volvimos a casa. Por último, llegamos al restaurante. Después, cenamos.
+Elige la frase para expresar preferencia:|Ella odia comer verduras.|Ella disfruta leyendo novelas antes de dormir.|A ella le gusta leer novelas antes de dormir.|A ella no le importa levantarse temprano.
+Elige la frase correcta con some/any/no:|No hay nada de agua en la botella.|Hay nada de agua en la botella.|¿Hay algo de agua en la botella?|No hay ninguna agua en la botella.
+Elige la pregunta correcta:|¿Por qué está llorando?|¿Por qué ella está llorando?|¿Está ella por qué llorando?|¿Por qué llorando está ella?
+Completa: “Mi cumpleaños es ___ diciembre.”|en|el|a las|para
+Encuentra la pregunta CORRECTA.|¿A qué hora empieza la película?|¿A qué hora la película empieza?|¿A qué hora empiezan la película?|¿A qué hora es la película empezar?
+Encuentra la frase INCORRECTA.|No tengo ningún tiempo para terminar esto (doble negación).|No tengo tiempo para terminar esto.|No tengo nada de tiempo para terminar esto.|¿Tienes algo de tiempo para terminar esto?
+¿Qué conector sirve para añadir información?|Además|Sin embargo|Por lo tanto|En su lugar
+¿Cuál es la pregunta correcta para la cantidad de incontables?|¿Cuánto azúcar necesitas?|¿Cuántos azúcar necesitas?|¿Con qué frecuencia azúcar necesitas?|¿Cómo azúcar necesitas?
+¿Cuál de estas palabras es un pronombre posesivo?|Mío|Mi|Él|Nos
+Elige la preposición de lugar: “Los zapatos están ___ la cama.”|debajo de|entre|al lado|delante de
+Elige la question tag: “Eres español, ¿___?”|¿verdad?|¿eres?|¿no?|¿no es?
+Elige la question tag: “No fue a la fiesta, ¿___?”|¿fue?|¿no fue?|¿va?|¿irá?
+Elige la frase correcta en Past Continuous.|Ella estaba estudiando a las 8 p. m.|Ella estaba estudiar a las 8 p. m.|Ella estaban estudiando a las 8 p. m.|Ella estudiando a las 8 p. m.
+Elige la frase con To Be en pasado.|Estábamos muy contentos con los resultados.|Estaba muy contento con los resultados.|Ellos no estaban en la fiesta.|Ella estaban en el hospital.
+Completa (Past Simple vs Past Continuous):|Estaba paseando por el parque cuando vi a un viejo amigo.|Paseé por el parque cuando estaba viendo a un viejo amigo.|Estaba paseando por el parque cuando estaba viendo a un viejo amigo.|Paseé por el parque cuando vi a un viejo amigo.
+Completa en Present Perfect Simple:|Nunca he estado en París.|Nunca estuve en París.|Nunca estuvimos en París.|Nunca ser en París.
+Completa: “Ella ___ en Madrid en 2010, pero no ___ allí desde entonces.”|vivió / no ha vivido|ha vivido / no vivió|vivió / no vivió|vive / no ha vivido
+Completa: “De niño, yo ___ comer muchos dulces.”|solía|usar|estaba acostumbrado a|estoy acostumbrado a
+¿Qué pregunta en Past Simple es correcta?|¿Fuiste al concierto anoche?|¿Fuiste (mal formada) al concierto anoche?|¿Estabas ir al concierto anoche?|¿Vas (mal formada) al concierto anoche?
+“Creo que la gente ___ en Marte en el futuro.”|vivirá|vivirá (mal formada)|está viviendo|va a vivir
+Elige la frase imperativa correcta:|¡No abras la ventana!|¡Tú no abres la ventana!|¡No abre la ventana!|¡No abrir la ventana!
+Elige la frase en Future Perfect:|Habré terminado de leer este libro para mañana.|Habré terminar de leer este libro para mañana.|Terminaré de leer este libro mañana.|He terminado de leer este libro para mañana.
+“Este es ___ restaurante de toda la ciudad.”|el peor|el malísimo|el peor (comparativo)|el más malo
+“Mi trabajo actual es ___ que el anterior.”|más estresante|el más estresante|más estresante (mal formada)|estresante
+“Fui al supermercado ___ comprar leche.”|para|para (con for)|con el fin de|para que
+“Corrió ___ el túnel para escapar de la lluvia.”|a través de|a lo ancho de|por encima de|a lo largo de
+Elige la frase con Present Simple para eventos programados:|El avión sale a las 9 de la noche.|El avión está saliendo a las 9 de la noche.|El avión saldrá a las 9 de la noche.|El avión sale (mal formada) a las 9 de la noche.
+“Ella disfruta ___ en el mar en verano.”|nadando|nadar|a nadando|a nadar
+¿Cuál es un comparativo irregular?|más lejos|más feliz|más grande|más lento
+“Las instrucciones de este televisor son muy ___. No las entiendo.”|confusas|confundidas|confundir|confusamente
+Elige la respuesta correcta:|La mujer cuyo coche fue robado habla con la policía.|La mujer quien coche fue robado habla con la policía.|La mujer la cual coche fue robado habla con la policía.|La mujer que coche fue robado habla con la policía.
+“Ese es el hospital ___ nací.”|donde|que|cuando|quien
+“El hombre ___ vive al lado es un actor famoso.”|que (persona)|que (cosa)|donde|cuyo
+Elige el segundo condicional:|Si ganara la lotería, compraría una isla.|Si ganara la lotería, compraré una isla.|Si gano la lotería, compraría una isla.|Si ganaría la lotería, compré una isla.
+“No puedo terminar esta sopa porque tiene ___ sal.”|demasiada|demasiadas|suficiente|muchísimas
+“¡Mira ___ pájaros en el cielo, allí!”|aquellos|este|estos|aquel
+¿Qué frase sigue el tercer condicional?|Si hubieran entrenado más, habrían ganado el partido.|Si hubieran entrenado más, ganaron el partido.|Si entrenaran más, habrían ganado el partido.|Si hubieran entrenado más, habrán ganado el partido.
+¿Cuál es el cuantificador correcto?|La sopa está demasiado caliente para comerla.|La sopa está demasiado mucho caliente para comerla.|La sopa está mucho caliente para comerla.|La sopa está suficiente caliente para comerla.
+¿Qué frase usa bien el adjetivo?|Esta película es muy aburrida.|Estoy muy aburrido con esta película (adjetivo incorrecto).|Esta película está muy aburrida.|Estoy muy aburridamente con esta película.
+Elige la pasiva de “Los niños rompieron la ventana”.|La ventana fue rota por los niños.|La ventana es rota por los niños.|La ventana rompió a los niños.|La ventana fue romper por los niños.
+Elige el estilo indirecto: John dijo: “Estoy cansado hoy”.|John dijo que estaba cansado ese día.|John dijo que estaba cansado hoy.|John dijo que está cansado ese día.|John dice que está cansado hoy.
+Elige la frase correcta.|No nos queda mucho tiempo.|No nos quedan muchos tiempo.|No nos queda unos pocos tiempo.|No nos queda mucho tiempo (con a lot).
+El agente de la pasiva se introduce con la preposición:|por|para|de (procedencia)|de (posesión)
+¿Qué pronombre indefinido se refiere a TODAS las personas?|Todos|Cualquiera|Nadie|Alguien
+¿Qué verbo modal expresa habilidad en presente?|Poder (can)|Deber (must)|Debería (should)|Podría (might)
+¿Cuál de estos pronombres indefinidos se refiere a un lugar?|En todas partes|Alguien|Algo|Nada
+¿Qué frase usa bien un verbo modal?|Deberías ir al médico.|Ella debe terminar el informe hoy (mal formada).|Él puede hablar tres idiomas (mal formada).|Puede que vayan a la fiesta (mal formada).
+¿Qué frase es un ejemplo de estilo directo?|“Te ayudaré”, prometió ella.|Ella prometió que me ayudaría.|Ella me dijo que ayudara.|Ella me dijo que me ayudará.
+¿Qué frase usa bien el genitivo sajón?|El coche de David y Sarah está aparcado fuera.|El coche de David y el de Sarah está aparcado fuera.|El coche de David y Sarahs está aparcado fuera.|El coche de Davids y Sarah está aparcado fuera.`.split("\n");
+const D=R.split("\n").map((l,i)=>{const a=l.split("|");const x=(T[i]||"").split("|");return{u:a[0],q:a[1],qx:x[0]||"",c:a[2],o:a.slice(2).map((t,k)=>({t,x:x[k+1]||""})),e:E[i]||""}});
+const $=id=>document.getElementById(id);
+let deck=[],known=0,total=0,cur=null,mode=1,done=false;
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(){const f=$("f").value;deck=sh(D.filter(x=>!f||x.u===f).slice());known=0;total=deck.length;$("done").style.display="none";$("game").style.display="block";next()}
+function stat(){$("p").style.width=(total?known/total*100:0)+"%";$("s1").textContent=(mode?"Vistas: ":"Aciertos: ")+known+" de "+total;$("s2").textContent="Pendientes: "+deck.length}
+function next(){stat();if(!deck.length){$("game").style.display="none";$("done").style.display="block";return}
+cur=deck[0];done=false;$("tg").textContent=cur.u==="S"?"Semestral":"Unidad "+cur.u;$("q").textContent=cur.q;$("qx").textContent=cur.qx;
+const box=$("os");box.innerHTML="";sh(cur.o.slice()).forEach(o=>{const b=document.createElement("button");b.className="o";b.dataset.t=o.t;b.appendChild(document.createTextNode(o.t));const s=document.createElement("div");s.className="x";s.textContent=o.x;b.appendChild(s);b.onclick=()=>pick(b,o.t);box.appendChild(b)});
+$("nx").style.display="none";$("ex").style.display="none";if(mode===1)reveal(null)}
+function reveal(sel){done=true;$("ex").textContent="Por qué: "+cur.e;$("ex").style.display="block";[...$("os").children].forEach(b=>{b.disabled=true;if(b.dataset.t===cur.c)b.classList.add("ok");else if(b===sel)b.classList.add("no")});$("nx").style.display="block";$("nx").focus()}
+function pick(b,t){if(done)return;reveal(b)}
+$("nx").onclick=()=>{if(!done)return;const c=deck.shift();
+if(mode===1){known++}else{const right=[...$("os").children].some(b=>b.classList.contains("no"));if(right){deck.splice(Math.min(3,deck.length),0,c)}else{known++}}
+next()};
+function setMode(m){mode=m;$("m1").classList.toggle("on",m===1);$("m2").classList.toggle("on",m===2);start()}
+$("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("f").onchange=start;
+start();
+</script></body></html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empleabilidad: las 100 preguntas del examen</title>
+<style>
+:root{--bg:#eef2f8;--ink:#14213d;--mute:#5b6b88;--card:#fff;--line:#d3dcec;--ok:#12805c;--okb:#dff5ec;--no:#c2410c;--nob:#fde8df;--ac:#2347e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--ink:#eaf0ff;--mute:#93a3c4;--card:#18213a;--line:#2b3858;--ok:#4cd2a0;--okb:#123a30;--no:#ff9466;--nob:#41241a;--ac:#8aa4ff}}
+:root[data-theme="dark"]{--bg:#0e1424;--ink:#eaf0ff;--mute:#93a3c4;--card:#18213a;--line:#2b3858;--ok:#4cd2a0;--okb:#123a30;--no:#ff9466;--nob:#41241a;--ac:#8aa4ff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:600px;padding:18px 14px 32px}
+h1{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.9rem}
+.top{display:flex;gap:8px;margin-bottom:10px}
+select,.m{flex:1;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.m{cursor:pointer;font-weight:700;text-align:center}.m.on{border-color:var(--ac);color:var(--ac)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stats{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin-bottom:10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.tag{font-size:.8rem;color:var(--mute);margin-bottom:8px}
+.q{font-size:1.15rem;font-weight:700;margin-bottom:14px}
+.o{display:block;width:100%;text-align:left;padding:12px;margin-bottom:8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.x:empty,.qx:empty{display:none}.x{font-weight:400;font-size:.86rem;color:var(--mute);margin-top:3px}.qx{font-size:.92rem;color:var(--mute);margin:-8px 0 14px}
+.o.ok{border-color:var(--ok);background:var(--okb);font-weight:700}
+.o.no{border-color:var(--no);background:var(--nob)}
+.o:disabled{cursor:default;opacity:1}
+#ex{display:none;margin:4px 0 10px;padding:12px;border-left:4px solid var(--ok);background:var(--okb);border-radius:8px;font-size:.95rem}
+#nx{width:100%;padding:14px;border-radius:10px;border:2px solid var(--ac);background:var(--ac);color:var(--card);font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#done{display:none;text-align:center;padding:30px 10px}#done h2{font-size:1.6rem;margin:0 0 8px}
+</style></head><body><main>
+<h1>Empleabilidad: las 100 preguntas del examen</h1>
+<p class="sub">Estudiar: pregunta y respuesta correcta. Test: con las 4 opciones; si fallas, la pregunta vuelve hasta que la aciertes.</p>
+<div class="top"><select id="f" aria-label="Unidad"><option value="">Todas</option><option value="S">Semestral</option><option value="1">U1</option><option value="2">U2</option><option value="3">U3</option><option value="4">U4</option><option value="5">U5</option><option value="6">U6</option></select>
+<button class="m on" id="m1">Estudiar</button><button class="m" id="m2">Test</button></div>
+<div class="bar"><i id="p"></i></div>
+<div class="stats"><span id="s1"></span><span id="s2"></span></div>
+<div id="game"><div class="card"><div class="tag" id="tg"></div><div class="q" id="q"></div><div class="qx" id="qx"></div><div id="os"></div><div id="ex"></div><button id="nx">Siguiente</button></div></div>
+<div id="done"><h2>¡Todas dominadas!</h2><p>Repítelo mañana para fijarlas y vuelve a hacer el Test sin mirar.</p></div>
+</main>
+<script>
+const R=`S|¿Cuál de las siguientes es una tendencia actual relativa a la comunicación interna?|Todas son correctas.|Motor de digitalización.|Employer Branding.|Apps internas.
+S|¿Cuál de las siguientes no es una de las 5 fuerzas de Porter?|El flujo del proceso de compraventa.|La amenaza de productos sustitutivos.|El poder de negociación de los proveedores.|Las barreras de entrada.
+S|¿Cuál de las siguientes no sería una estrategia del plan de marketing en función del producto?|Estrategia de enraizamiento.|Estrategia de penetración.|Estrategia de desarrollo de producto.|Estrategia de diversificación.
+S|¿Cuál es el objetivo principal del marketing relacional?|Mantener una relación significativa a largo plazo con el público objetivo.|Incrementar las ventas a corto plazo.|Realizar promociones y descuentos.|Atraer nuevos clientes a través de la publicidad masiva.
+S|¿Cuál es la definición más completa de marketing?|La planificación y ejecución de la concepción del producto, fijación de precios, promoción y distribución de ideas, bienes y servicios para crear relaciones de intercambio que satisfagan objetivos individuales y organizacionales.|El proceso de ventas de bienes y servicios.|El estudio de la competencia y el comportamiento del consumidor.|La actividad de publicidad y análisis de mercado.
+S|¿Cuál es la principal diferencia entre marketing estratégico y marketing operativo?|El marketing estratégico se centra en el análisis continuo y la identificación de necesidades del público objetivo, mientras que el marketing operativo se focaliza en la puesta en marcha de medidas para aprovechar oportunidades.|El marketing estratégico se centra en el corto plazo, mientras que el operativo se centra en el largo plazo.|El marketing estratégico se ocupa de la implementación de acciones, mientras que el operativo se ocupa del análisis de necesidades del público objetivo.|El marketing estratégico se ocupa de la publicidad, mientras que el marketing operativo se centra en las ventas.
+S|¿Cuál es la principal herramienta del marketing estratégico?|Plan de marketing.|Análisis DAFO.|Investigación de mercado.|Estrategia de precios.
+S|¿En qué se basa la decisión que se toma para cubrir necesidades?|En una comparativa.|En un impulso.|En una encuesta.|En una imitación de lo que hace la sociedad.
+S|¿Qué análisis no forma parte del análisis de la situación en el plan de marketing?|Análisis del producto.|Análisis de la demanda.|Análisis de la competencia.|Análisis interno de la empresa.
+S|¿Qué herramienta permite analizar las debilidades, amenazas, fortalezas y oportunidades de una empresa?|Análisis DAFO.|Análisis PEST.|Investigación de mercado.|Matriz de crecimiento.
+S|A las personas que, sin haber sido dotadas de autoridad, tienen la capacidad de influenciar sobre los demás por su carisma y personalidad, se les denomina:|Líderes.|Directores.|Jefes.|Mandos.
+S|Al responsable de recursos humanos se le presuponen varias habilidades, entre ellas:|Todas son correctas.|Tener motivación y ser capaz de trasmitirla al equipo.|Comunicar efectivamente.|Ser resolutivo y determinado en la toma de decisiones.
+S|Cuando hablamos de segmentación, la estrategia de expansión de mercado:|Se centrará en más de un segmento, pero con un solo producto.|Actuará en un solo segmento con un solo producto.|Ofrecerá distintos productos a un solo segmento.|Adaptará el producto a las particularidades de cada segmento.
+S|Dentro de las teorías del liderazgo, la teoría del gran hombre afirma que:|Los rasgos del líder son innatos y no se pueden adquirir ni con entrenamiento ni con experiencia.|El comportamiento del líder depende de la percepción que tenga de la naturaleza de sus subordinados.|Solo puede existir un líder en la organización, que ejercerá su mando con mano de hierro.|El líder teje una malla gerencial para desarrollar sus funciones.
+S|Documento formal que incorpora una orden de pago, por la que una persona ordena pagar una determinada cantidad de dinero al poseedor de esta a su vencimiento:|Letra de cambio.|Cheque.|Recibo normalizado.|Transferencia bancaria.
+S|El Estado puede conseguir los ingresos públicos de:|Todas son correctas.|Las donaciones y la deuda pública.|La extracción o expropiación.|Los ingresos contractuales.
+S|El estilo de liderazgo en el que el líder interviene solo cuando lo cree conveniente, dejando máxima libertad a sus empleados y controlando lo mínimo imprescindible, se denomina:|Liderazgo laissez faire.|Liderazgo democrático.|Liderazgo paternalista.|Liderazgo visionario.
+S|El estilo de liderazgo en el que el líder tiene claro dónde quiere ir e intenta que el equipo visualice su meta y la comparta, se denomina:|Liderazgo visionario.|Liderazgo laissez faire.|Liderazgo democrático.|Liderazgo paternalista.
+S|El factor que impulsa a las personas a iniciar, mantener o terminar una actividad, un comportamiento o una actitud se denomina:|Motivación.|Pirámide de necesidades.|Autoestima.|Higiénico.
+S|El impuesto que se encarga de gravar el consumo es:|El IVA.|El IRPF.|El Impuesto sobre Sociedades.|La declaración censal.
+S|El Impuesto sobre Sociedades:|Es de naturaleza personal porque tiene en cuenta determinadas circunstancias particulares de cada contribuyente.|Tiene carácter indirecto.|Grava la ganancia de rentas por parte de personas físicas y entidades públicas.|Ninguna es correcta.
+S|El presupuesto familiar se compone de:|Todas son correctas.|Gastos fijos.|Gastos corrientes.|Gastos ocasionales.
+S|Engloba todas las tareas dirigidas a la obtención y transformación de los recursos que permiten desarrollar la actividad de la empresa y aprovechar las oportunidades de mercado, delimitando el plan de actuación que llevará a la generación de beneficios económicos:|Ciclo de explotación.|Sistema de mercado.|Aprovisionamiento.|Marketing relacional.
+S|Entre los objetivos del análisis de los puestos de trabajo se encuentra:|Todas son correctas.|Ayudar al reclutamiento y selección de personal.|Detectar necesidades de formación.|Prever los costes salariales.
+S|Es una modificación de la jerarquía de Maslow que clasifica las necesidades básicas en tres subgrupos (existencia, relación y crecimiento):|Teoría ERG.|Teoría de McGregor.|Pirámide de las tres esquinas.|Jerarquía de Adams.
+S|La Agencia Tributaria:|Todas son correctas.|Es una entidad de derecho público adscrita al Ministerio de Hacienda.|Se misión es aplicar el sistema tributario y hacer cumplir el artículo 31 de la Constitución.|Se creó en 1992.
+S|La demanda dependerá, entre otros, de:|Todas son correctas.|El comportamiento del consumidor.|El precio del producto.|La renta disponible y su distribución.
+S|La organización formal:|Es aquella donde la estructura organizativa la definen los directivos y se refleja en un organigrama con los puestos de trabajo, relaciones jerárquicas y funciones.|Es aquella donde la estructura organizativa está conformada según las relaciones personales que surgen de forma natural entre los trabajadores.|Es aquella que procura que su estructura esté en todo momento provista de personal, en sentido tanto cuantitativo como cualitativo.|Es aquella que impulsa la transformación digital implicando a todos los integrantes en el uso de la tecnología para fomentar un ecosistema abierto y digitalizado.
+S|La organización informal:|Es aquella donde la estructura organizativa está conformada según las relaciones personales que surgen de forma natural entre los trabajadores.|Es aquella donde la estructura organizativa la define la dirección y se refleja en un organigrama con los puestos de trabajo, relaciones jerárquicas y funciones.|Es aquella que procura que su estructura esté en todo momento provista de personal, en sentido tanto cuantitativo como cualitativo.|Es aquella que impulsa la transformación digital implicando a todos los integrantes en el uso de la tecnología para fomentar un ecosistema abierto y digitalizado.
+S|La planificación para establecer el personal de una organización se realiza en dos direcciones:|Aumento de personal y reducción de personal.|Expansión laboral y fusión de centros.|Renovación de puestos y reciclaje de puestos actuales.|Ninguna empresa realiza ya planificaciones de los recursos humanos.
+S|La T.A.E. (Tasa Anual Equivalente) es la suma de:|Interés nominal, comisiones y gastos.|Comisión de apertura, comisión de estudio y comisión por cancelación.|Amortización fija, amortización permanente e impuestos.|Préstamos, créditos y sus correspondientes tipos de interés.
+S|Las normas internas que son establecidas por la dirección para determinar objetivos y prácticas de comunicación comunes para toda la empresa son lo que se denomina:|Política de comunicación.|Planificación de RRHH.|Comunicación vertical.|Flujo comunicativo.
+S|Las prestaciones pecuniarias exigidas por una Administración pública, como consecuencia de la realización del supuesto de hecho al que la ley vincula el deber de contribuir, se denominan:|Tributos.|Tesorerías.|Recibos.|Letras de cambio.
+S|Los grupos profesionales se definen por:|Todas son correctas.|Las características del trabajador.|La titulación del trabajador.|Las aptitudes del trabajador.
+S|Los indicadores más habituales en el balance social son:|La eficiencia, la eficacia y el impacto.|Las variables, los tipos y las consecuencias.|Inputs, outputs e insiders.|Locales, regionales, nacionales e internacionales.
+S|Los préstamos personales:|Se conocen normalmente como préstamos al consumo.|Suelen tener un plazo máximo de amortización de hasta 15 años.|Sus intereses siempre son inferiores a los de los créditos hipotecarios.|Todas son correctas.
+S|Los recursos humanos se conciben desde tres enfoques:|Administrativo-legal, contable-costes y de gestión.|Político-legal, socioeconómico y laboral.|Personal, empresarial y social.|Actitudinal, competencial y aptitudinal.
+S|Para la planificación de los recursos humanos:|Se marcan objetivos logísticos y estratégicos.|Es necesario plantear constantes aumentos de personal.|Las desviaciones tienen siempre motivos extraordinarios.|Todas son correctas.
+S|Para poder elaborar un presupuesto familiar lo más fiel posible a la realidad, el primer paso es:|Identificar gastos e ingresos.|Contactar con un asesor fiscal.|Establecer el ahorro con un ingreso fijo.|Descargar el programa Excel.
+S|Renunciar a consumir hoy para consumir más en el futuro, ¿a qué concepto hace referencia?|Ahorro.|Consumo.|Financiación.|Planificación.
+1|¿Cuál de las siguientes no es una característica del préstamo hipotecario?|Su plazo máximo de amortización no suele exceder de 8 años.|La cuantía concedida dependerá del valor de la vivienda.|Habitualmente la cuantía concedida no superará el 80% del valor de tasación.|Suele utilizarse para la compra de bienes inmuebles.
+1|¿Cuál de los siguientes es un agente que actúa en la economía?|Todas con correctas.|Familias.|Empresas.|Estado.
+1|Cuando se toma una decisión, los costes del pasado que no deben influir en la decisión futura se denominan:|El coste irrecuperable.|El coste operacional.|El coste duplicado.|El coste de ahorro.
+1|El coste total de un préstamo será la suma de:|Nominal, intereses, comisiones y gastos.|Capital inicial e intereses.|Interés fijo e interés variable.|Nominal, amortización, comisiones y tasas.
+1|La capacidad de endeudamiento:|Será como máximo del 35% de los ingresos netos.|Será como máximo del 45% de los ingresos netos.|Es equivalente al límite de endeudamiento.|Es el total de los ingresos netos.
+1|La cuantía recomendada para el fondo de emergencia es aquella que permite mantener todos los gastos durante:|6 meses.|3 meses.|12 meses.|Toda la vida del individuo.
+1|Las tarjetas revolving:|Se consideran una deuda eterna.|Son las que emiten las empresas comerciales.|Realizan el cargo de manera inmediata en la cuenta bancaria.|Todas son correctas.
+2|¿Cómo se crea valor en un producto?|Añadiéndole utilidad para que satisfaga necesidades.|Incrementando la cuota de mercado.|Mediante una buena cadena de proveedores en el aprovisionamiento.|Utilizando nuevas tecnologías y personal de élite.
+2|¿Qué tipo de tributo es aquel que no conlleva contraprestación directa y que se dedica a la financiación general del gasto público?|Impuestos.|Contribuciones especiales.|Tasas.|Sablazos.
+2|Cuando el vendedor quiere dejar constancia de la oferta de un determinado bien o servicio y sus condiciones de entrega, utilizará:|El presupuesto.|La factura.|El albarán.|El pedido.
+2|El documento que recoge los cobros y pagos que tiene previstos la empresa, en base a las operaciones que va a realizar a corto plazo, se denomina:|Plan de tesorería.|Plan de marketing.|Plan contable.|Sistema tributario.
+2|El impuesto que se encarga de gravar las rentas de cada persona física es:|El IRPF.|El IVA.|El Impuesto sobre Sociedades.|La declaración censal.
+2|La base liquidable del IRPF es:|La cantidad que finalmente es sometida al gravamen.|Igual a la base imponible.|La parte que queda exenta de la aplicación del tributo.|El tipo impositivo progresivo.
+2|Según el análisis PESTEL, el factor ecológico del macroentorno hace referencia a:|Energía, concienciación ambiental, restricción de emisiones......|Inflación, política monetaria, desempleo...|Demografía, educación, estilo de vida....|Contabilidad, legislación, salubridad....
+3|¿Cuál de las siguientes no es una orientación para la actividad comercial según el enfoque del marketing?|Orientación hacia la innovación tecnológica.|Orientación hacia el producto.|Orientación hacia las ventas.|Orientación hacia el cliente o consumidor.
+3|¿Cuál de los siguientes elementos no pertenece al concepto de mercado?|Beneficios obtenidos por la empresa.|Conjunto de individuos con necesidades.|Recursos y capacidad de compra.|Lugar de intercambio comercial.
+3|¿Cuáles son las funciones del marketing en la empresa?|Funciones de análisis y funciones de planificación y decisión.|Funciones de producción y funciones de comercialización.|Funciones de dirección y gestión y funciones de acción.|Funciones de evaluación del mercado.
+3|¿Qué caracteriza al marketing emocional?|La creación de una conexión emocional entre el producto y el consumidor.|La segmentación del mercado basada en datos demográficos.|El uso intensivo de técnicas de venta agresivas.|La implementación de estrategias de precios competitivos.
+3|¿Qué enfoque de marketing se centra en la anticipación de problemas y necesidades futuras del mercado?|Orientación hacia el mercado.|Orientación hacia el producto.|Orientación hacia las ventas.|Orientación hacia la competencia.
+3|¿Qué es el Producto Mínimo Viable (PMV) en el contexto del método Lean Startup?|Una versión de prueba del producto con características básicas necesarias para satisfacer las necesidades de los clientes.|Un producto final completo.|Un concepto teórico sin implementación real.|Un plan de marketing detallado.
+3|El marketing interno se refiere a:|Las acciones del marketing dentro de la organización dirigidas a sus propios integrantes.|Las estrategias de comunicación de la empresa hacia su público objetivo.|La publicidad realizada dentro del país de origen de la empresa.|Las ventas directas a los empleados de la empresa.
+4|¿Cuál de las siguientes NO es una estrategia según la ventaja competitiva?|Estrategia de diversificación.|Estrategia de costes.|Estrategia de diferenciación.|Estrategia de enfoque.
+4|¿Cuál de los siguientes no es un criterio para clasificar los datos en el análisis de mercado?|Por su costo.|Por su naturaleza.|Por su ubicación.|Por su fuente.
+4|¿Cuál es la primera fase en el proceso de análisis de mercados?|Planteamiento de la investigación.|Análisis de la información.|Búsqueda y obtención de la información.|Obtención y presentación de resultados.
+4|¿Qué apartado del plan de marketing se enfoca en definir las metas comerciales a medio y largo plazo?|Definición estratégica.|Análisis de la situación.|Evaluación y control.|Implantación de la estrategia.
+4|¿Qué política del marketing mix se relaciona con la forma y el lugar en el que los bienes y servicios se ponen a disposición del público?|Política de distribución.|Política de precio.|Política de producto.|Política de comunicación.
+4|El informe final de la investigación:|Debe ser ordenado, preciso, objetivo y confidencial.|Tendrá un carácter formal, público y subjetivo.|Es un vídeo de presentación.|Se centra en clasificar las opiniones que se hayan obtenido y valorarlas en base a los criterios.
+4|La política de comunicación:|Tiene como fin informar, recordar y persuadir a los consumidores potenciales.|Se relaciona con la forma y el lugar en el que los bienes y servicios se ponen a disposición del público.|Es sinónimo de hacer publicidad.|Permite determinar las secciones del mercado más afines y adecuadas.
+5|Calcular las nóminas y realizar el pago a los trabajadores se ubica dentro de la siguiente función:|Función de retribución o contraprestación de servicios.|Función de empleo.|Función de administración del personal.|Función de desarrollo y servicios sociales.
+5|El modelo de gestión por competencias forma parte de los:|Modelos actuales.|Modelos tradicionales.|Modelos históricos.|Ninguna es correcta.
+5|El plan de actuación, para que el personal esté ajustado tanto cuantitativa como cualitativamente a los objetivos que se hayan planteado en la previsión previa, incluirá:|Todas son correctas.|Prioridades y temporalización.|Asignación de presupuestos.|Responsabilidades.
+5|La función de desarrollo y servicios sociales del departamento de RRHH se encarga de:|Motivación, satisfacción y correcto desempeño en el puesto.|Proveer a la empresa de personal.|La gestión burocrática de contratos, justificantes, bajas, etc.|Nóminas y realización del pago a los trabajadores.
+5|La metodología de análisis de puestos de trabajo en la que el empleado que desempeña el puesto responde a un test sobre sus funciones y tareas, se denomina:|Cuestionarios.|Observación directa.|Entrevista.|Diarios de trabajo.
+5|La metodología de análisis de puestos de trabajo en la que los empleados registran cada jornada sus tareas, el tiempo dedicado a ellas, las personas a las que dan feedback de su trabajo y todas las observaciones que consideren relevantes, se denomina:|Diarios de trabajo.|Observación directa.|Cuestionarios.|Entrevista.
+6|El enfoque de liderazgo que defiende que la efectividad del liderazgo depende de la naturaleza de la circunstancia en la que se ejerza, lo conocemos como:|Enfoque situacional|Enfoque funcional|Enfoque empírico|Ninguna es correcta
+6|Según la teoría de Herzberg, las variables que por sí mismas no producen motivación, pero cuya ausencia sí produce insatisfacción, se conocen como:|Factores higiénicos|Factores motivacionales|Factores laborales|Factores de afiliación
+6|La teoría que describe el estilo de liderazgo mediante la identificación de cinco niveles que mezclan diferentes rangos de preocupación por las personas y las tareas, se denomina:|Teoría de la malla gerencial de Blake y Mouton|Teoría del gran hombre o de rasgos|Teoría X e Y de McGregor|Teoría de Boyatzis y McKee
+6|Este autor diseñó una pirámide de necesidades en la que las necesidades expuestas en la base eran de supervivencia y, a medida que se ascendía, se desarrollaban nociones relativas al crecimiento personal y social del individuo:|Abraham Maslow|McClelland|Herzberg|McGregor
+6|Las habilidades interpersonales, también conocidas como habilidades ______, se refieren a la capacidad de una persona para interactuar de manera efectiva con los demás:|Blandas|Duras|Ásperas|Opacas
+6|La capacidad de comprender y compartir los sentimientos de otros se denomina:|Empatía|Comunicación efectiva|Resolución de conflictos|Adaptabilidad
+1|¿En qué se basa la decisión que se toma para cubrir necesidades?|En una comparativa.|En un impulso.|En una encuesta.|En una imitación de lo que hace la sociedad.
+1|El presupuesto familiar se compone de:|Todas son correctas.|Gastos fijos.|Gastos corrientes.|Gastos ocasionales.
+1|Renunciar a consumir hoy para consumir más en el futuro, ¿a qué concepto hace referencia?|Ahorro.|Consumo.|Financiación.|Planificación.
+2|El documento formal que incorpora una orden de pago, por la que una persona ordena pagar una determinada cantidad de dinero al poseedor de esta a su vencimiento:|Letra de cambio.|Cheque.|Recibo normalizado.|Transferencia bancaria.
+2|El Estado puede conseguir los ingresos públicos de:|Todas son correctas.|Las donaciones y la deuda pública.|La extracción o expropiación.|Los ingresos contractuales.
+2|El impuesto que se encarga de gravar el consumo es:|El IVA.|El IRPF.|El Impuesto sobre Sociedades.|La declaración censal.
+3|¿Cuál es el objetivo principal del marketing relacional?|Mantener una relación significativa a largo plazo con el público objetivo.|Incrementar las ventas a corto plazo.|Realizar promociones y descuentos.|Atraer nuevos clientes a través de la publicidad masiva.
+3|¿Cuál es la definición más completa de marketing?|La planificación y ejecución de la concepción del producto, fijación de precios, promoción y distribución de ideas, bienes y servicios para crear relaciones de intercambio que satisfagan objetivos individuales y organizacionales.|El proceso de ventas de bienes y servicios.|El estudio de la competencia y el comportamiento del consumidor.|La actividad de publicidad y análisis de mercado.
+3|¿Cuál es la principal diferencia entre marketing estratégico y marketing operativo?|El marketing estratégico se centra en el análisis continuo y la identificación de necesidades del público objetivo, mientras que el marketing operativo se focaliza en la puesta en marcha de medidas para aprovechar oportunidades.|El marketing estratégico se centra en el corto plazo, mientras que el operativo se centra en el largo plazo.|El marketing estratégico se ocupa de la implementación de acciones, mientras que el operativo se ocupa del análisis de necesidades del público objetivo.|El marketing estratégico se ocupa de la publicidad, mientras que el marketing operativo se centra en las ventas.
+4|¿Cuál es la principal herramienta del marketing estratégico?|Plan de marketing.|Análisis DAFO.|Investigación de mercado.|Estrategia de precios.
+4|¿Qué análisis no forma parte del análisis de la situación en el plan de marketing?|Análisis del producto.|Análisis de la demanda.|Análisis de la competencia.|Análisis interno de la empresa.
+4|¿Qué herramienta permite analizar las debilidades, amenazas, fortalezas y oportunidades de una empresa?|Análisis DAFO.|Análisis PEST.|Investigación de mercado.|Matriz de crecimiento.
+5|Al responsable de recursos humanos se le presuponen varias habilidades, entre ellas:|Todas son correctas.|Tener motivación y ser capaz de trasmitirla al equipo.|Comunicar efectivamente.|Ser resolutivo y determinado en la toma de decisiones.
+5|Los grupos profesionales se definen por:|Todas son correctas.|Las características del trabajador.|La titulación del trabajador.|Las aptitudes del trabajador.
+5|Para la planificación de los recursos humanos:|Se marcan objetivos logísticos y estratégicos.|Es necesario plantear constantes aumentos de personal.|Las desviaciones tienen siempre motivos extraordinarios.|Todas son correctas.
+5|Una organización informal:|Es aquella donde la estructura organizativa está conformada según las relaciones personales que surgen de forma natural entre los trabajadores.|Es aquella donde la estructura organizativa la define la dirección y se refleja en un organigrama con los puestos de trabajo, relaciones jerárquicas y funciones.|Es aquella que procura que su estructura esté en todo momento provista de personal, en sentido tanto cuantitativo como cualitativo.|Es aquella que impulsa la transformación digital implicando a todos los integrantes en el uso de la tecnología para fomentar un ecosistema abierto y digitalizado.
+6|A las personas que, sin haber sido dotadas de autoridad, tienen la capacidad de influenciar sobre los demás por su carisma y personalidad, se les denomina:|Líderes.|Directores.|Jefes.|Mandos.
+6|¿Cuál de las siguientes es una tendencia actual relativa a la comunicación interna?|Todas son correctas.|Motor de digitalización.|Employer Branding.|Apps internas.
+6|El estilo de liderazgo en el que el líder interviene solo cuando lo cree conveniente, dejando máxima libertad a sus empleados y controlando lo mínimo imprescindible, se denomina:|Liderazgo laissez faire.|Liderazgo democrático.|Liderazgo paternalista.|Liderazgo visionario.
+6|El estilo de liderazgo en el que el líder tiene claro dónde quiere ir e intenta que el equipo visualice su meta y la comparta, se denomina:|Liderazgo visionario.|Liderazgo laissez faire.|Liderazgo democrático.|Liderazgo paternalista.`;
+const E=`Las tres opciones son tendencias (digitalización, employer branding y apps internas), por eso gana “Todas son correctas”.
+Las 5 fuerzas de Porter: rivalidad, nuevos entrantes (barreras), sustitutivos, poder de clientes y de proveedores. El flujo de compraventa no es una.
+Estrategias por producto: penetración, desarrollo de producto y diversificación. “Enraizamiento” no es una de ellas.
+El marketing relacional busca fidelizar: relación duradera y de valor, no ventas puntuales ni publicidad masiva.
+La definición completa abarca producto, precio, promoción y distribución para crear intercambios. Las otras son parciales.
+Estratégico = analizar y detectar necesidades (largo plazo). Operativo = ejecutar acciones. Las demás invierten los papeles.
+Según la clave del test, el plan de marketing es la principal herramienta del marketing estratégico. El DAFO es solo una herramienta de análisis dentro de él (por eso se falla).
+Para cubrir necesidades se compara entre alternativas (comparativa), no se decide por impulso ni por imitación.
+El análisis de la situación abarca demanda, competencia y análisis interno. “Análisis del producto” es la opción que no forma parte según el test.
+DAFO = Debilidades, Amenazas, Fortalezas y Oportunidades. El PEST solo analiza el entorno.
+El líder influye por carisma sin autoridad formal. Jefes, directores y mandos tienen autoridad otorgada.
+Las tres son habilidades del responsable de RRHH, por eso “Todas”.
+Segmentación de expansión: varios segmentos con un solo producto. Las otras describen un solo segmento, varios productos o adaptar el producto.
+Gran hombre = el líder nace, no se hace (rasgos innatos). B es contingente, C autoritario y D es la malla de Blake y Mouton.
+Letra de cambio: orden de pago a su vencimiento. El cheque es a la vista y las otras no cumplen la definición.
+El Estado se financia con donaciones, deuda, extracción/expropiación y contratos: todas valen.
+Laissez faire = “dejar hacer”: máxima libertad y control mínimo.
+Visionario = tiene claro el destino y lo comparte con el equipo.
+Motivación = impulso para iniciar, mantener o terminar una conducta. La pirámide es un modelo y las otras no encajan.
+El IVA grava el consumo (impuesto indirecto). El IRPF grava rentas personales y el IS beneficios de sociedades.
+El IS es directo y personal. B es falsa y C describe el IRPF.
+El presupuesto familiar incluye gastos fijos, corrientes y ocasionales.
+El ciclo de explotación engloba obtener y transformar recursos para generar beneficios.
+El análisis de puestos sirve para reclutar, detectar necesidades de formación y prever costes salariales.
+ERG = Existencia, Relación y Crecimiento (Alderfer): tres niveles derivados de la pirámide de Maslow.
+Todas las afirmaciones sobre la Agencia Tributaria son correctas.
+La demanda depende del consumidor, del precio y de la renta disponible.
+Formal = estructura definida por la dirección y reflejada en el organigrama. B describe la informal.
+Informal = nace de las relaciones personales entre trabajadores. A describe la formal.
+La planificación de plantilla va en dos sentidos: aumentar y reducir personal.
+La TAE = interés nominal + comisiones + gastos; sirve para comparar préstamos.
+Política de comunicación = normas internas de la dirección para objetivos y prácticas comunes. Las otras son tipos o canales.
+Tributos = prestaciones pecuniarias que exige la Administración por ley (impuestos, tasas y contribuciones especiales).
+Los grupos profesionales se definen por características, titulación y aptitudes del trabajador.
+Indicadores del balance social: eficiencia, eficacia e impacto.
+Préstamo personal = préstamo al consumo. Los 15 años y “siempre menos interés que hipotecas” son falsos.
+Los tres enfoques: administrativo-legal, contable-costes y de gestión.
+La planificación de RRHH fija objetivos logísticos y estratégicos. No implica siempre aumentar plantilla.
+El primer paso es identificar gastos e ingresos para conocer la situación real.
+Ahorro = renunciar a consumir hoy para consumir más en el futuro.
+El hipotecario es a largo plazo (décadas), no 8 años: esa es la que NO es característica.
+Familias, empresas y Estado son agentes económicos.
+Coste irrecuperable (hundido): ya pagado y no debe influir en decisiones futuras.
+Coste total = nominal + intereses + comisiones + gastos.
+Capacidad de endeudamiento: máximo el 35% de los ingresos netos.
+Fondo de emergencia: gastos de 6 meses.
+Revolving: aplazan el pago con intereses altos y pueden volverse una deuda eterna.
+Valor = utilidad que satisface necesidades.
+Impuestos: sin contraprestación directa, financian el gasto general. Tasas y contribuciones especiales sí tienen contraprestación.
+El presupuesto recoge la oferta y sus condiciones. Factura, albarán y pedido son otros documentos.
+Plan de tesorería = cobros y pagos previstos a corto plazo.
+IRPF = impuesto sobre la renta de las personas físicas.
+Base liquidable = lo que finalmente se somete a gravamen (tras reducciones). La imponible es previa.
+PESTEL ecológico = medio ambiente, energía, emisiones. A es económico, B social y C no es ecológico.
+Orientaciones: producto, ventas, cliente (y mercado). “Innovación tecnológica” no es una.
+Mercado = compradores, capacidad de compra e intercambio. Los beneficios de la empresa no forman parte.
+Funciones del marketing: análisis y planificación/decisión.
+Marketing emocional = conexión emocional entre producto y consumidor.
+Orientación al mercado = anticipar necesidades futuras. Las ventas se centran en vender lo producido.
+PMV = versión básica de prueba para validar con clientes.
+Marketing interno = acciones dirigidas a los propios integrantes de la empresa.
+Ventaja competitiva (Porter): costes, diferenciación y enfoque. Diversificación no.
+Los datos se clasifican por naturaleza, fuente y ubicación, no por costo.
+La primera fase es el planteamiento de la investigación (definir qué se quiere saber).
+Definición estratégica = metas comerciales a medio y largo plazo.
+Distribución = cómo y dónde llegan los productos al público.
+El informe final: ordenado, preciso, objetivo y confidencial.
+Comunicación = informar, recordar y persuadir. No es solo publicidad.
+Nóminas y pagos = función de retribución.
+La gestión por competencias es un modelo actual.
+El plan de actuación incluye prioridades y temporalización, presupuestos y responsabilidades.
+Desarrollo y servicios sociales = motivación, satisfacción y desempeño.
+Cuestionarios = test sobre funciones y tareas.
+Diarios de trabajo = registro diario de tareas y tiempos.
+Situacional = la efectividad depende de la circunstancia.
+Higiénicos: no motivan, pero su ausencia insatisface. Los motivacionales sí motivan.
+Malla gerencial de Blake y Mouton: cinco niveles de preocupación por personas y tareas.
+Maslow: pirámide de necesidades, de supervivencia a crecimiento.
+Habilidades blandas = interpersonales. Las duras son técnicas.
+Empatía = comprender y compartir los sentimientos de otros.
+Para cubrir necesidades se compara entre alternativas (comparativa), no se decide por impulso ni por imitación.
+El presupuesto familiar incluye gastos fijos, corrientes y ocasionales.
+Ahorro = renunciar a consumir hoy para consumir más en el futuro.
+Letra de cambio: orden de pago a su vencimiento. El cheque es a la vista y las otras no cumplen la definición.
+El Estado se financia con donaciones, deuda, extracción/expropiación y contratos: todas valen.
+El IVA grava el consumo (impuesto indirecto). El IRPF grava rentas personales y el IS beneficios de sociedades.
+El marketing relacional busca fidelizar: relación duradera y de valor, no ventas puntuales ni publicidad masiva.
+La definición completa abarca producto, precio, promoción y distribución para crear intercambios. Las otras son parciales.
+Estratégico = analizar y detectar necesidades (largo plazo). Operativo = ejecutar acciones. Las demás invierten los papeles.
+Según la clave del test, el plan de marketing es la principal herramienta del marketing estratégico. El DAFO es solo una herramienta de análisis dentro de él (por eso se falla).
+El análisis de la situación abarca demanda, competencia y análisis interno. “Análisis del producto” es la opción que no forma parte según el test.
+DAFO = Debilidades, Amenazas, Fortalezas y Oportunidades. El PEST solo analiza el entorno.
+Las tres son habilidades del responsable de RRHH, por eso “Todas”.
+Los grupos profesionales se definen por características, titulación y aptitudes del trabajador.
+La planificación de RRHH fija objetivos logísticos y estratégicos. No implica siempre aumentar plantilla.
+Informal = nace de las relaciones personales entre trabajadores. A describe la formal.
+El líder influye por carisma sin autoridad formal. Jefes, directores y mandos tienen autoridad otorgada.
+Las tres opciones son tendencias (digitalización, employer branding y apps internas), por eso gana “Todas son correctas”.
+Laissez faire = “dejar hacer”: máxima libertad y control mínimo.
+Visionario = tiene claro el destino y lo comparte con el equipo.`.split("\n");
+const T=[];
+const D=R.split("\n").map((l,i)=>{const a=l.split("|");const x=(T[i]||"").split("|");return{u:a[0],q:a[1],qx:x[0]||"",c:a[2],o:a.slice(2).map((t,k)=>({t,x:x[k+1]||""})),e:E[i]||""}});
+const $=id=>document.getElementById(id);
+let deck=[],known=0,total=0,cur=null,mode=1,done=false;
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(){const f=$("f").value;deck=sh(D.filter(x=>!f||x.u===f).slice());known=0;total=deck.length;$("done").style.display="none";$("game").style.display="block";next()}
+function stat(){$("p").style.width=(total?known/total*100:0)+"%";$("s1").textContent=(mode?"Vistas: ":"Aciertos: ")+known+" de "+total;$("s2").textContent="Pendientes: "+deck.length}
+function next(){stat();if(!deck.length){$("game").style.display="none";$("done").style.display="block";return}
+cur=deck[0];done=false;$("tg").textContent=cur.u==="S"?"Semestral":"Unidad "+cur.u;$("q").textContent=cur.q;$("qx").textContent=cur.qx;
+const box=$("os");box.innerHTML="";sh(cur.o.slice()).forEach(o=>{if(mode===1&&o.t!==cur.c)return;const b=document.createElement("button");b.className="o";b.dataset.t=o.t;b.appendChild(document.createTextNode(o.t));const s=document.createElement("div");s.className="x";s.textContent=o.x;b.appendChild(s);b.onclick=()=>pick(b,o.t);box.appendChild(b)});
+$("nx").style.display="none";$("ex").style.display="none";if(mode===1)reveal(null)}
+function reveal(sel){done=true;$("ex").textContent="Por qué: "+cur.e;$("ex").style.display="block";[...$("os").children].forEach(b=>{b.disabled=true;if(b.dataset.t===cur.c)b.classList.add("ok");else if(b===sel)b.classList.add("no")});$("nx").style.display="block";$("nx").focus()}
+function pick(b,t){if(done)return;reveal(b)}
+$("nx").onclick=()=>{if(!done)return;const c=deck.shift();
+if(mode===1){known++}else{const right=[...$("os").children].some(b=>b.classList.contains("no"));if(right){deck.splice(Math.min(3,deck.length),0,c)}else{known++}}
+next()};
+function setMode(m){mode=m;$("m1").classList.toggle("on",m===1);$("m2").classList.toggle("on",m===2);start()}
+$("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("f").onchange=start;
+start();
+</script></body></html>

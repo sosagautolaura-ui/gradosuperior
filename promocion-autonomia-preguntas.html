@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Promoción de la autonomía personal: preguntas del examen y autoevaluaciones</title>
+<style>
+:root{--bg:#eef2f8;--ink:#14213d;--mute:#5b6b88;--card:#fff;--line:#d3dcec;--ok:#12805c;--okb:#dff5ec;--no:#c2410c;--nob:#fde8df;--ac:#2347e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--ink:#eaf0ff;--mute:#93a3c4;--card:#18213a;--line:#2b3858;--ok:#4cd2a0;--okb:#123a30;--no:#ff9466;--nob:#41241a;--ac:#8aa4ff}}
+:root[data-theme="dark"]{--bg:#0e1424;--ink:#eaf0ff;--mute:#93a3c4;--card:#18213a;--line:#2b3858;--ok:#4cd2a0;--okb:#123a30;--no:#ff9466;--nob:#41241a;--ac:#8aa4ff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:600px;padding:18px 14px 32px}
+h1{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.9rem}
+.top{display:flex;gap:8px;margin-bottom:10px}
+select,.m{flex:1;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.m{cursor:pointer;font-weight:700;text-align:center}.m.on{border-color:var(--ac);color:var(--ac)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stats{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin-bottom:10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.tag{font-size:.8rem;color:var(--mute);margin-bottom:8px}
+.q{font-size:1.15rem;font-weight:700;margin-bottom:14px}
+.o{display:block;width:100%;text-align:left;padding:12px;margin-bottom:8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.x:empty,.qx:empty{display:none}.x{font-weight:400;font-size:.86rem;color:var(--mute);margin-top:3px}.qx{font-size:.92rem;color:var(--mute);margin:-8px 0 14px}
+.o.ok{border-color:var(--ok);background:var(--okb);font-weight:700}
+.o.no{border-color:var(--no);background:var(--nob)}
+.o:disabled{cursor:default;opacity:1}
+#ex{display:none;margin:4px 0 10px;padding:12px;border-left:4px solid var(--ok);background:var(--okb);border-radius:8px;font-size:.95rem}
+#nx{width:100%;padding:14px;border-radius:10px;border:2px solid var(--ac);background:var(--ac);color:var(--card);font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#done{display:none;text-align:center;padding:30px 10px}#done h2{font-size:1.6rem;margin:0 0 8px}
+</style></head><body><main>
+<h1>Promoción de la autonomía personal: preguntas del examen y autoevaluaciones</h1>
+<p class="sub">Estudiar: pregunta y respuesta correcta. Test: con las 4 opciones; si fallas, la pregunta vuelve hasta que la aciertes.</p>
+<div class="top"><select id="f" aria-label="Unidad"><option value="">Todas</option><option value="S">Semestral</option><option value="1">U1</option><option value="2">U2</option><option value="3">U3</option><option value="4">U4</option><option value="5">U5</option><option value="6">U6</option><option value="7">U7</option></select>
+<button class="m on" id="m1">Estudiar</button><button class="m" id="m2">Test</button></div>
+<div class="bar"><i id="p"></i></div>
+<div class="stats"><span id="s1"></span><span id="s2"></span></div>
+<div id="game"><div class="card"><div class="tag" id="tg"></div><div class="q" id="q"></div><div class="qx" id="qx"></div><div id="os"></div><div id="ex"></div><button id="nx">Siguiente</button></div></div>
+<div id="done"><h2>¡Todas dominadas!</h2><p>Repítelo mañana para fijarlas y vuelve a hacer el Test sin mirar.</p></div>
+</main>
+<script>
+const R=`S|¿Con qué grado de dependencia se corresponde la dependencia severa?|Grado II.|Grado I.|Grado III.|Grado IV.
+S|¿Cuál de estas actividades podemos considerarlas como actividades de orientación para una persona con demencia senil?|Planificar recorridos, para ir hasta una tienda y volver.|Realizar tareas cotidianas, como vestirse o lavarse los dientes|Actividades de ocio, como bailar o jugar a juegos de mesa|Habituación al uso de andadores para desplazarse
+S|¿Cuál es la característica principal de las habilidades sociales?|Son conductas aprendidas|Son innatas|No se pueden medir|Son universales
+S|¿En qué se diferencia la autonomía de una persona de la independencia?|La autonomía es lo que se quiere hacer, mientras que la independencia es una capacidad para actuar por sí mismo/a|La pérdida de autonomía surge por limitaciones de funciones físicas e intelectuales, mientras que en la independencia no ocurre.|Solo en la independencia se requiere de asistencia de una tercera persona|La autonomía implica que la persona no necesita ayuda nunca.
+S|¿Qué es la inteligencia?|Es la capacidad o suma de habilidades cognitivas que le permiten a la persona razonar, saber, aprender y resolver problemas.|Es una función cerebral que permite codificar, almacenar y recuperar percepciones, emociones y hechos del pasado, permitiendo construir conocimientos, resolver conflictos y tomar decisiones.|Es la capacidad intelectual, física o psicomotora de cualquier individuo para realizar una actividad.|Es la cualidad o conjunto de cualidades de ser capaz, es decir tener la actitud o aptitud para hacer algo.
+S|¿Qué es la Zona de Desarrollo Próximo?|Aquel aprendizaje que puede desarrollar un individuo con ayuda de una persona más cualificada.|Aquel aprendizaje significativo que una persona asocia situaciones importantes o significativas de su experiencia personal.|El máximo de aprendizaje que puede desarrollar un individuo de forma autónoma.|Aquel aprendizaje que puede desarrollar un individuo sin ayuda de otra persona.
+S|¿Qué grado de dependencia BVD corresponde a una puntuación de 75 a 100 puntos?|Grado III|Grado I|Grado II|Sin dependencia
+S|¿Qué rol realizará el profesional que desarrolla el programa de entrenamiento de habilidades de la vida diaria cuando tenga que asistir a una persona que se le ha enseñado una nueva habilidad, pero todavía le cuesta llevarla a cabo?|Cooperador|Instructor|Observador|Jefe
+S|¿Qué se entiende por facilitadores?|Aquellos factores del entorno de una persona que mejoran su funcionamiento y contribuyen a realizar actividades cotidianas|Aquellos factores ambientales que actúan como inconvenientes o dificultades para el quehacer de su vida diaria.|Aquellos factores de la persona que actúan como inconvenientes o dificultades en el desempeño cotidiano|Los facilitadores son personas que imponen normas estrictas y dirigen el grupo sin permitir la participación activa de los demás
+S|¿Qué tipo de razonamiento llega a conclusiones lógicas a partir de premisas verdaderas?|Deductivo|Inductivo|Creativo|Emocional
+S|Antes de aplicar una técnica de modificación de conducta, ¿qué se debe hacer previamente?|Realizar un análisis funcional de la conducta a modificar|Preguntar al usuario si quiere realizarla o no después de planificarla|Realizar un seguimiento posterior a la intervención|Trabajar para disminuir los pensamientos que perturban y reemplazarlos por otros más deseables
+S|Debemos trasladar una persona desde una cama hasta la silla de ruedas. ¿Qué técnica debemos utilizar para hacerlo?|Una técnica de transferencia, como el giro pivote|Una técnica de desplazamiento, como la técnica de encuadre.|Una técnica de alineación, a partir de la palma de la mano|Una técnica de movilización, para ponerlo en posición decúbito prono.
+S|El conjunto de procesos mentales para procesar y asimilar datos del entorno es la:|Cognición|Memoria|Percepción|Razonamiento
+S|El objetivo principal de la modificación de conducta es:|Cambiar conductas inadecuadas o establecer otras conductas adecuadas|Cambiar las conductas adecuadas.|Cambiar las conductas inadecuadas.|Dejar las conductas como están; debemos aceptarnos como somos.
+S|El servicio que ofrece atención en el hogar para necesidades de limpieza y cuidados se llama:|Ayuda a domicilio|Teleasistencia|Centro de Día|Residencia
+S|En el condicionamiento clásico, una sirena de incendios ¿Qué clase de estímulo es?|Estímulo condicionado, porque se ha asociado a un incendio o peligro|Estímulo neutro, porque no produce ningún daño|Estímulo incondicionado, porque produce una respuesta|Estímulo reforzador, porque hace más probable una respuesta
+S|En la biblioteca, te has retrasado en la devolución de dos libros en una semana. Por ello, no puedes sacar un libro hasta dentro de 5 días. ¿Ante qué procedimiento de modificación de conducta estamos?|Costo de respuesta|Sobrecorrección restitutiva|Economía de fichas|Reforzamiento diferencial de conductas alternativas
+S|Entre las actividades básicas de la vida diaria, ¿cuáles de estas opciones corresponderían a esta categoría?|La higiene, dormir y la alimentación.|Pasear por el parque, coger el autobús, y trabajar.|Practicar un deporte, ir de compras y quedar con amigos.|Leer un libro, cocinar un postre y ver la televisión.
+S|Entre las adaptaciones que se pueden hacer en una cocina, ¿cuál de las siguientes se podrían aplicar para una persona en silla de ruedas?|Los armarios se han de colocar a una altura adecuada para hacer accesible su acceso al usuario|Los muebles deben tener asas en vez de pomos para agarrarlas mejor|Disponer silenciadores y aislantes para que reduzcan el ruido|Colocar dosificadores con relieve o braille
+S|Entre las técnicas para desarrollar e incrementar las conductas encontramos:|Moldeamiento|Sobrecorrección|Tiempo fuera|Saciación
+S|La capacidad de realizar actividades de la vida diaria por uno mismo se denomina:|Independencia|Autonomía|Destreza|Competencia
+S|La capacidad para entender las emociones y los sentimientos de los demás y responder con emociones complementarias es:|Empatía|Escucha activa|Asertividad|Competencia social
+S|La dependencia mixta:|Se da cuando aparece una enfermedad que afecta tanto a la dependencia física como a la sensorial.|Se da por falta de recursos económicos|Se da por la pérdida de la capacidad para tomar decisiones|Genera recursos económicos
+S|La función cognitiva cuyos pasos son codificar, almacenar y recuperar percepciones, emociones y hechos del pasado, se conoce como:|Memoria|Concentración|Percepción|Motivación
+S|La percepción temporal:|Va ligada a las experiencias y vivencias personales, así como las necesidades y las motivaciones enriquecen al individuo a la hora de percibir estímulos.|Es un tipo de sesgo cognitivo que se produce cuando el sujeto, dependiendo de sus expectativas, elige un objeto de atención y no otro.|Es la forma en la que una persona contempla el mundo que nos rodea basado en sus propios conocimientos almacenados en el cerebro y en los sistemas sensoriales a través de los estímulos.|Ninguna de las respuestas anteriores es correcta.
+S|La rehabilitación de una lesión de hace años, en la que se actúa sobre las secuelas, en una persona mayor, ¿dentro de qué tipo de prevención la ubicaríamos?|Prevención terciaria|Prevención primaria|Prevención secundaria|Prevención cuaternaria
+S|Las actividades de la vida diaria se clasifican en:|Básicas, instrumentales y avanzadas|Básicas, completas y capacitantes|Básicas, medias y avanzadas|Básicas, neutras y avanzadas
+S|Las actividades de psicomotricidad, que se dedican a trabajar el esquema corporal, el control postural, la lateralidad, la coordinación y el lenguaje ¿dentro de qué técnicas de entrenamiento cognitivo se encuentran?|Técnicas de estimulación cognitiva|Técnicas de afrontamiento|Técnica de reestructuración cognitiva|Técnicas de relajación
+S|Las fases de los programas de entrenamiento en habilidades sociales son:|Valoración, planificación, ejecución y evaluación|Evaluación, valoración ejecución y seguimiento|Planificación, puesta en marcha y evaluación|Planteamiento, Ejecución desarrollo y valoración
+S|Los programas de entrenamiento de habilidades de la vida diaria constan de:|5 fases: valoración, planificación, ejecución, evaluación y seguimiento|3 fases: planificación, ejecución y evaluación|4 fases: valoración, planificación, ejecución y evaluación|6 fases: búsqueda de información, valoración, planificación, ejecución, evaluación y seguimiento
+S|Los técnicos de integración social:|Pueden planificar, ejecutar y evaluar programas de entrenamiento de habilidades cognitivas bajo la supervisión de especialistas|Pueden planificar, ejecutar y evaluar programas de entrenamiento de habilidades cognitivas sin ninguna supervisión|Solo pueden planificar programas de entrenamiento de habilidades cognitivas|Solo pueden evaluar programas de entrenamiento de habilidades cognitivas
+S|Necesitamos enseñar a una persona a bajar a su portón desde la puerta de su casa. Empezaríamos por enseñarle a encontrar el ascensor, buscar el botón a presionar y finalmente encontrar la puerta para salir. ¿Qué técnica de modificación de conducta sería recomendable utilizar?|Encadenamiento|Modelado|Castigo negativo|Contrato de contingencias
+S|Para enderezar a personas sentadas en una silla de ruedas, ¿cuál es el primer paso que debemos realizar?|Asegurarse que esté colocado el freno de la silla|Colocarnos en la parte de atrás de la silla|Comprobar que se dispone de un arnés en caso de no poder levantarse|Colocar nuestros brazos debajo de las axilas del usuario
+S|Respecto al Entrenamiento en autoinstrucciones, ¿cuál de estas afirmaciones es verdadera?|Se centra en la capacidad para cambiar las emociones y conductas a través de autoverbalizaciones.|Trabajar para disminuir los pensamientos que perturban y reemplazarlos por otros más deseables.|Se utiliza únicamente para el tratamiento de la ansiedad en los casos graves.|La persona aprende los comportamientos nuevos imitando y observando el comportamiento de otras personas que se denominan "modelos".
+S|Se puede intervenir en muchas de las lesiones cerebrales para mejorar las habilidades de las personas, debido a la plasticidad neuronal del cerebro. ¿A qué hace referencia esta capacidad?|A los cambios en la estructura y las funciones de las zonas del cerebro|A la creación de nuevas neuronas en las zonas del cerebro dañadas|A las reservas neuronas de otras zonas del cerebro, que cambian de forma|A los cambios de las terminaciones nerviosas que llegan al cerebro
+S|Si un niño vuelve a molestar a su madre para que le compre una golosina, porque ya ha ocurrido antes. Finalmente, la madre le compra la golosina. ¿Qué proceso de aprendizaje ha realizado la madre en este caso?|Reforzamiento, porque el niño volverá a molestar cuando quiera la golosina.|Reforzamiento, puesto que le estamos dando algo que le gusta al niño.|Castigo, porque la madre consigue que el niño deje de molestar.|Castigo, porque el niño molesta a la madre y eso es desagradable para la madre.
+S|Un mediador en la resolución de conflictos se define por ser:|Una tercera persona imparcial|Alguien que juzga|El emisor del mensaje|El familiar del usuario
+S|Una persona no necesita apoyo permanente de un cuidador, pero sí requiere ayuda dos o tres veces al día para realizar algunas actividades básicas de la vida diaria. En el Baremo de valoración de la situación de dependencia, ha obtenido una puntuación de 62. ¿En qué grado de dependencia se encontraría esta persona?|Grado II Dependencia severa.|Grado I Dependencia moderada.|Grado III Gran dependencia.|Grado IV Dependencia Absoluta.
+S|Una técnica eficaz para los programas de entrenamiento de habilidades sociales, es representar y simular situaciones de la vida real, para ayuda a las personas a ponerse en lugar de los demás. ¿Con qué nombre se conoce esta técnica?|Role-play|Arbitraje|Dinámica de grupos|Feedback
+S|Uno de los mecanismos de defensa asertivos importantes, es el disco rayado, que consiste en:|Repetir lo que se quiere expresar de forma asertiva sin prestar atención al resto de la conversación|Atender o no atender de manera selectiva algunos aspectos del discurso de una persona|Intentar separar varios temas de una conversación y tratarlos de manera diferenciada|Ofrecer más información de la que nos piden con el planteamiento de una pregunta.
+1|¿Cuál de estas es una Actividad Instrumental de la Vida Diaria (AIVD)?|Manejar dinero|Comer|Ducharse|Vestirse
+1|¿Cuál de estos es un requisito de residencia para ser titular de derechos según la LAAD?|5 años en España|2 años en España|10 años en España|Ser ciudadano de la UE
+1|¿Qué instrumento se utiliza oficialmente para determinar el grado de dependencia en España?|Baremo BVD|Índice de Katz|Test de Pfeiffer|Escala de Barthel
+1|¿Qué nivel de protección del SAAD es común para todo el territorio y lo establece el Gobierno?|Nivel Mínimo|Nivel Adicional|Nivel Acordado|Nivel Autonómico
+1|¿Qué término define la LAAD como la capacidad de tomar decisiones por iniciativa propia sobre cómo vivir?|Autonomía personal|Independencia|Autodeterminación|Empoderamiento
+1|¿Qué tipo de prevención busca evitar la aparición de la dependencia mediante ejercicio y dieta?|Primaria|Secundaria|Terciaria|Cuaternaria
+1|El servicio que ofrece atención en el hogar para necesidades de limpieza y cuidados se llama:|Ayuda a domicilio|Teleasistencia|Centro de Día|Residencia
+1|La capacidad de realizar actividades de la vida diaria por uno mismo se denomina:|Independencia|Autonomía|Destreza|Competencia
+1|La dependencia mixta:|Se da cuando aparece una enfermedad que afecta tanto a la dependencia física como a la sensorial.|Se da por falta de recursos económicos|Se da por la pérdida de la capacidad para tomar decisiones|Genera recursos económicos
+1|Según la Ley 39/2006, la "Gran Dependencia" se clasifica como:|Grado III|Grado I|Grado II|Grado IV
+2|¿Qué autor propuso que el aprendizaje debe sustentarse en conocimientos previos (significativo)?|Ausubel|Piaget|Skinner|Beck
+2|¿Qué es la inteligencia?|Es la capacidad o suma de habilidades cognitivas que le permiten a la persona razonar, saber, aprender y resolver problemas.|Es una función cerebral que permite codificar, almacenar y recuperar percepciones, emociones y hechos del pasado, permitiendo construir conocimientos, resolver conflictos y tomar decisiones.|Es la capacidad intelectual, física o psicomotora de cualquier individuo para realizar una actividad.|Es la cualidad o conjunto de cualidades de ser capaz, es decir tener la actitud o aptitud para hacer algo.
+2|¿Qué fase de la memoria consiste en transformar el estímulo en una representación mental?|Codificación|Captación|Almacenamiento|Recuperación
+2|El proceso de cambio donde se adquieren hábitos y destrezas para adaptarse al medio es:|Aprendizaje|Capacidad|Percepción|Motivación
+2|En el aprendizaje, la aptitud para realizar una acción en un futuro determinado se llama:|Capacidad|Habilidad|Destreza|Rutina
+2|En el condicionamiento clásico, el estímulo que originalmente no generaba respuesta es el:|Estímulo Neutro|Estímulo Condicionado|Respuesta Incondicionada|Refuerzo
+2|La dependencia causada por la pérdida de capacidad para resolver problemas (ej. demencia) es:|Psíquica|Física|Sensorial|Mixta
+2|La percepción temporal:|Va ligada a las experiencias y vivencias personales, así como las necesidades y las motivaciones enriquecen al individuo a la hora de percibir estímulos.|Es un tipo de sesgo cognitivo que se produce cuando el sujeto, dependiendo de sus expectativas, elige un objeto de atención y no otro.|Es la forma en la que una persona contempla el mundo que nos rodea basado en sus propios conocimientos almacenados en el cerebro y en los sistemas sensoriales a través de los estímulos.|Ninguna de las respuestas anteriores es correcta.
+2|Según la Ley del Efecto de Thorndike, una acción se repetirá si produce:|Un efecto satisfactorio|Un estímulo neutro|Una respuesta refleja|Una extinción
+2|Si un niño vuelve a molestar a su madre para que le compre una golosina, porque ya ha ocurrido antes. Finalmente, la madre le compra la golosina. ¿Qué proceso de aprendizaje ha realizado la madre en este caso?|Reforzamiento, porque el niño volverá a molestar cuando quiera la golosina.|Reforzamiento, puesto que le estamos dando algo que le gusta al niño.|Castigo, porque la madre consigue que el niño deje de molestar.|Castigo, porque el niño molesta a la madre y eso es desagradable para la madre.
+3|¿Qué técnica de castigo negativo consiste en retirar parte de un reforzador ante una falta?|Coste de respuesta|Tiempo fuera|Sobrecorrección|Extinción
+3|¿Qué técnica refuerza aproximaciones sucesivas a una conducta que el sujeto no posee?|Moldeamiento|Encadenamiento|Modelado|Economía de fichas
+3|El objetivo principal de la modificación de conducta es:|Cambiar conductas inadecuadas o establecer otras conductas adecuadas|Cambiar las conductas adecuadas.|Cambiar las conductas inadecuadas.|Dejar las conductas como están; debemos aceptarnos como somos.
+3|En la biblioteca, te has retrasado en la devolución de dos libros en una semana. Por ello, no puedes sacar un libro hasta dentro de 5 días. ¿Ante qué procedimiento de modificación de conducta estamos?:|Costo de respuesta|Sobrecorrección restitutiva|Economía de fichas|Reforzamiento diferencial de conductas alternativas
+3|En la economía de fichas, el proceso de retirar gradualmente los refuerzos se llama:|Desvanecimiento|Saciación|Extinción|Coste de respuesta
+3|Entre las técnicas para desarrollar e incrementar las conductas encontramos:|Moldeamiento|Sobrecorrección|Tiempo fuera|Saciación
+3|La fase del programa de entrenamiento en la que se informa a la persona de los objetivos que se pretenden conseguir con la intervención y de los beneficios que le va a aportar es:|Fase de preparación|Fase de aprendizaje|Fase de automatización|Fase de consolidación
+3|La herramienta básica para comprender el comportamiento antes de modificarlo es el:|Análisis Funcional (AFC)|Contrato de contingencia|Moldeamiento|Refuerzo positivo
+3|Obligar a alguien que ensució el suelo a limpiar toda la sala es una sobrecorrección:|Restitutiva|De práctica positiva|De evitación|Diferencial
+3|Retirar un estímulo aversivo para aumentar la frecuencia de una conducta es:|Refuerzo negativo|Castigo negativo|Refuerzo positivo|Extinción
+4|¿Con qué grado de dependencia se corresponde la dependencia severa?|Grado II.|Grado I.|Grado III.|Grado IV.
+4|¿Cuál de los siguientes es un ejemplo de Actividad Básica de la Vida Diaria (ABVD)?|Control de esfínteres|Ir de compras|Limpiar la casa|Cuidar mascotas
+4|¿En qué fase del programa de entrenamiento se definen los objetivos?|Fase de planificación|Fase de valoración|Fase de ejecución|Fase de evaluación.
+4|¿Qué escala evalúa la independencia basándose en seis funciones como baño y alimentación?|Índice de Katz|Índice de Barthel|Test de Folstein|Escala de Lawton
+4|¿Qué grado de dependencia BVD corresponde a una puntuación de 75 a 100 puntos?|Grado III|Grado I|Grado II|Sin dependencia
+4|¿Qué rol realizará el profesional que desarrolla el programa de entrenamiento de habilidades de la vida diaria cuando tenga que asistir a una persona que se le ha enseñado una nueva habilidad, pero todavía le cuesta llevarla a cabo?|Cooperador|Instructor|Observador|Jefe
+4|El Índice de Barthel:|Mide la capacidad de una persona para realizar diez actividades de la vida diaria que se consideran básicas.|Permite evaluar el desempeño de una persona en un entorno social.|Elimina el grado de dependencia o independencia de una persona|Mide el nivel cognitivo de una persona
+4|Las actividades de la vida diaria se clasifican en:|Básicas, instrumentales y avanzadas|Básicas, completas y capacitantes|Básicas, medias y avanzadas|Básicas, neutras y avanzadas
+4|Los programas de entrenamiento de habilidades de la vida diaria constan de:|5 fases: valoración, planificación, ejecución, evaluación y seguimiento|3 fases: planificación, ejecución y evaluación|4 fases: valoración, planificación, ejecución y evaluación|6 fases: búsqueda de información, valoración, planificación, ejecución, evaluación y seguimiento
+4|Una puntuación de 40 en el índice de Barthel indica una dependencia:|Severa|Total|Moderada|Escasa
+5|¿Cómo se llama la técnica donde el invidente camina un paso por detrás de su guía?|Guía vidente|Rastreo|Encuadre|Hoover
+5|¿En qué posición se encuentra un usuario tumbado boca arriba en la cama?|Decúbito supino|Decúbito prono|Posición de Sims|Fowler
+5|¿Qué componente de la movilidad se refiere a la toma de conciencia espacial y temporal?|Cognitivo|Sensorial|Físico|Motor
+5|¿Qué técnica de marcha requiere que el usuario esté dentro del perímetro del producto?|Andador|Bastón|Muletas|Silla de ruedas
+5|El uso de las ilustraciones, dibujos y pictogramas para reconocer los espacios, las tareas o los objetos se denomina:|Simbolización|Señalización|Ilustración|Accesibilidad
+5|La accesibilidad destinada a la promoción de la información individual y colectiva se denomina:|Accesibilidad comunicativa|Accesibilidad arquitectónica|Accesibilidad informativa|Accesibilidad electrónica
+5|La capacidad de situarse en el día, mes o estación del año se denomina:|Orientación temporal|Orientación espacial|Conciencia corporal|Psicomotricidad
+5|Para evitar úlceras, ¿cada cuánto tiempo se recomiendan los cambios posturales?|Cada 2-3 horas|Cada 30 minutos|Cada hora|Una vez al día
+5|Para trasladar a un usuario inmovilizado de cama a silla se requiere la ayuda de:|2 profesionales|1 profesional|Solo productos de apoyo|La propia familia
+5|Si una persona con discapacidad visual usuaria de bastón desea moverse por terrenos difíciles ¿Cuál será la técnica de desplazamiento más adecuada?:|Técnica del toque|Técnica de rastreo|Técnica de deslizamiento|Técnica de cubrirse
+6|¿Cuál es la característica principal de las habilidades sociales?|Son conductas aprendidas|Son innatas|No se pueden medir|Son universales
+6|¿Qué estilo de comunicación defiende los derechos propios respetando los ajenos?|Asertivo|Pasivo|Agresivo|Autoritario
+6|¿Son necesarias las habilidades sociales para relacionarse e interactuar?|Sí, ya que se van desarrollando a lo largo de la vida.|Si, ya que estas surgen integradas en nuestro código genético.|Solo en adultos.|Solo en niños.
+6|En el modelo del déficit:|La persona no sabe qué hacer o cómo actuar|La persona sí sabe lo que hay que hacer, pero fracasa en la ejecución|La persona sí sabe lo que hay que caer y cómo hacerlo|Las habilidades sociales dependen de los estímulos ambientales
+6|La capacidad para entender las emociones y los sentimientos de los demás y responder con emociones complementarias es:|Empatía|Escucha activa|Asertividad|Competencia social
+6|La capacidad para establecer y mantener buenas relaciones con otras personas es:|Competencia social|Escucha activa|Empatía|Asertividad
+6|La escucha activa es:|Escuchar para entender lo que nos dicen, no para contestar de inmediato|Escuchar para contestar de inmediato a lo que nos dicen|Oír lo que dice la persona sin atender a las explicaciones que ofrece|Oír lo que nos cuentan sin comprender lo que nos dicen
+6|Las fases de los programas de entrenamiento en habilidades sociales son:|Valoración, planificación, ejecución y evaluación|Evaluación, valoración ejecución y seguimiento|Planificación, puesta en marcha y evaluación|Planteamiento, Ejecución desarrollo y valoración
+6|Las habilidades sociales tienen tres tipos de componentes:|Conductuales, cognitivos y fisiológicos|Emocionales cognitivos y conductuales|Comportamentales, emocionales y físicos|Conductuales, cognitivos y fisiológicos
+6|Un mediador en la resolución de conflictos se define por ser:|Una tercera persona imparcial|Alguien que juzga|El emisor del mensaje|El familiar del usuario
+7|¿Cuál de las siguientes es una técnica cognitiva?|Técnica de afrontamiento|Terapia de orientación de la realidad|Reminiscencia|Respiración diafragmática
+7|¿Es posible ralentizar el deterioro cognitivo mediante los programas de entrenamiento?|Sí.|Solo en cierta medida, pero no sirve mucho.|Solo en algunos casos concretos.|No, ya que es progresivo y programado
+7|¿Es posible recuperar funciones cognitivas deterioradas?|Sí, porque nuestra estructura neuronal puede cambiar|No, porque no podemos cambiar el cerebro|Solo podemos cambiar la memoria|Solo podemos cambiar la capacidad atencional
+7|¿Qué técnica de relajación entrena la tensión y distensión de grupos musculares?|Relajación de Jacobson|Respiración diafragmática|Entrenamiento vicario|Psicoestimulación
+7|¿Qué tipo de atención permite centrarse en un estímulo de forma intencionada?|Voluntaria|Involuntaria|Sostenida|Pasiva
+7|¿Qué tipo de razonamiento llega a conclusiones lógicas a partir de premisas verdaderas?|Deductivo|Inductivo|Creativo|Emocional
+7|El conjunto de procesos mentales para procesar y asimilar datos del entorno es la:|Cognición|Memoria|Percepción|Razonamiento
+7|La deducción de información a través de premisas para llegar a una conclusión, se denomina:|Razonamiento|Pensamiento|Memoria|Atención
+7|La terapia de orientación de la realidad es:|Una técnica de estimulación cognitiva|Una técnica cognitiva|Una técnica de relajación|Una técnica de motivación
+7|Los técnicos de integración social:|Pueden planificar, ejecutar y evaluar programas de entrenamiento de habilidades cognitivas bajo la supervisión de especialistas|Pueden planificar, ejecutar y evaluar programas de entrenamiento de habilidades cognitivas sin ninguna supervisión|Solo pueden planificar programas de entrenamiento de habilidades cognitivas|Solo pueden evaluar programas de entrenamiento de habilidades cognitivas`;
+const E=`Según la Ley 39/2006 y el temario, la dependencia severa corresponde al Grado II (el Grado I es moderada y el Grado III es gran dependencia).
+Planificar recorridos de ida y vuelta trabaja la orientación espacial y la organización en el entorno; vestirse es ABVD, bailar/juegos es ocio y usar andador es movilidad/ayudas técnicas.
+Las habilidades sociales no son innatas: se aprenden, desarrollan y modifican a lo largo de la vida mediante la interacción social y el entrenamiento.
+La autonomía se vincula a la capacidad de decidir y dirigir la propia vida (qué se quiere hacer), y la independencia a la capacidad de ejecutar actividades por uno mismo sin ayuda.
+La inteligencia integra habilidades cognitivas orientadas a razonar, adquirir conocimientos, aprender y resolver problemas (la segunda opción describe la memoria).
+La Zona de Desarrollo Próximo (Vygotsky) es la distancia entre lo que la persona hace sola y lo que puede lograr con guía o apoyo de alguien más competente.
+En el Baremo de Valoración de la Dependencia (BVD), una puntuación entre 75 y 100 puntos corresponde al Grado III (Gran dependencia).
+El rol de cooperador consiste en acompañar y asistir de forma colaborativa cuando la persona ya conoce la habilidad pero aún necesita apoyo para ejecutarla.
+Los facilitadores son elementos o apoyos del entorno (físicos, sociales, actitudinales o de productos de apoyo) que favorecen el desempeño y la participación.
+El razonamiento deductivo parte de premisas generales o verdaderas para extraer conclusiones lógicas y necesarias (a diferencia del inductivo, que generaliza a partir de casos particulares).
+Antes de intervenir, hay que realizar el análisis funcional de la conducta para identificar antecedentes, conducta y consecuencias que la mantienen.
+Pasar a una persona de una superficie a otra (de la cama a la silla de ruedas) es una transferencia, como el giro pivote; el desplazamiento es moverse en el espacio y la movilización cambia posturas en el mismo plano.
+La cognición engloba los procesos mentales mediante los cuales se recibe, procesa, asimila y utiliza la información del entorno.
+La modificación de conducta busca tanto reducir o eliminar conductas inadecuadas como instaurar, incrementar o consolidar conductas adaptativas.
+El servicio de ayuda a domicilio presta atenciones de carácter doméstico (limpieza, hogar) y personal (higiene, cuidados) en el propio domicilio de la persona.
+Al haberse asociado previamente con el peligro/incendio, el sonido de la sirena provoca una respuesta aprendida, actuando como estímulo condicionado.
+El costo de respuesta (o coste de respuesta) es un castigo negativo en el que se retira o suspende temporalmente un privilegio o reforzador disponible tras una conducta no deseada.
+Las ABVD son las tareas elementales de autocuidado y supervivencia cotidiana, como alimentarse, asearse/higiene o el descanso/sueño; comprar o usar transporte son AIVD y ocio/trabajo son AAVD.
+Para una persona en silla de ruedas es clave garantizar la accesibilidad física y el alcance, situando armarios y encimeras a una altura accesible.
+El moldeamiento refuerza aproximaciones sucesivas para desarrollar o instaurar una conducta; sobrecorrección, tiempo fuera y saciación se emplean para reducir o eliminar conductas.
+La independencia es la capacidad de ejecutar las actividades de la vida diaria por uno mismo, con o sin productos de apoyo, sin depender de otra persona.
+La empatía implica comprender el estado emocional del otro y responder de forma acorde/complementaria; la asertividad defiende los propios derechos respetando los ajenos.
+La dependencia mixta combina limitaciones de distintos tipos (en este caso, afectación física y sensorial) en la misma persona.
+La memoria es el proceso cognitivo encargado de codificar (registrar), almacenar (retener) y recuperar información, experiencias y conocimientos.
+La vivencia y percepción del tiempo está estrechamente ligada a las experiencias personales, el estado emocional, las motivaciones y las rutinas de cada persona.
+La prevención terciaria interviene sobre una enfermedad o lesión ya establecida y sus secuelas para rehabilitar, evitar complicaciones y maximizar la autonomía.
+Clásicamente las AVD se dividen en tres niveles: Básicas (ABVD), Instrumentales (AIVD) y Avanzadas (AAVD).
+La psicomotricidad forma parte de las técnicas de estimulación cognitiva, trabajando la relación entre el movimiento, el cuerpo y los procesos cognitivos.
+En los programas de habilidades sociales se siguen cuatro fases principales: valoración inicial, planificación, ejecución/entrenamiento y evaluación.
+Según la clave del examen y el temario de entrenamientos de AVD, el programa consta de 5 fases: valoración, planificación, ejecución, evaluación y seguimiento.
+El TIS participa en la planificación, ejecución y evaluación de estos programas actuando siempre bajo la supervisión y coordinación del equipo o especialistas correspondientes.
+El encadenamiento consiste en descomponer una secuencia compleja de pasos ordenados (salir de casa -> ascensor -> botón -> portal) y enseñarlos en cadena.
+Por seguridad y prevención de caídas o desplazamientos accidentales de la silla, lo primero es comprobar y activar los frenos.
+El entrenamiento en autoinstrucciones (Meichenbaum) enseña a guiarse mediante autoverbalizaciones internas o en voz alta para orientar la acción y regular emociones/conductas.
+La neuroplasticidad es la capacidad del sistema nervioso para reorganizar su estructura y sus conexiones/funciones y adaptarse ante aprendizajes o lesiones.
+Al ceder y darle la golosina, se refuerza la conducta de insistir/molestar del niño, aumentando la probabilidad de que vuelva a repetirla en el futuro.
+El mediador es una tercera parte neutral e imparcial que facilita el diálogo entre las partes sin imponer decisiones ni juzgar.
+Requerir ayuda varias veces al día sin apoyo continuo de un cuidador y obtener una puntuación en el BVD dentro del tramo de dependencia severa corresponde al Grado II.
+El role-play (o ensayo conductual/dramatización) consiste en representar situaciones reales o cotidianas para practicar respuestas sociales y fomentar la empatía.
+El disco rayado consiste en repetir con calma y firmeza el propio mensaje o negativa sin entrar en provocaciones ni desviarse del tema.
+Manejar dinero o gestionar compras/finanzas es una AIVD (actividades más complejas de relación con el entorno); comer, ducharse y vestirse son ABVD.
+Según la Ley 39/2006 (LAAD), para ser titular de derechos se exige haber residido en territorio español durante cinco años, dos de los cuales deberán ser inmediatamente anteriores a la fecha de la solicitud.
+En el sistema español (SAAD), el grado y nivel de dependencia se determinan oficialmente mediante el Baremo de Valoración de la Dependencia (BVD).
+El Sistema para la Autonomía y Atención a la Dependencia (SAAD) establece el Nivel Mínimo de protección fijado por la Administración General del Estado para todo el territorio.
+La Ley 39/2006 define la autonomía personal como la capacidad de controlar, afrontar y tomar, por propia iniciativa, decisiones personales acerca de cómo vivir de acuerdo con las normas y preferencias propias.
+La prevención primaria actúa antes de que aparezca el problema o la dependencia, promoviendo hábitos saludables como la actividad física y una dieta adecuada.
+La ayuda a domicilio proporciona apoyos en la vivienda orientados tanto al cuidado personal como a las tareas domésticas y de mantenimiento del hogar.
+La independencia hace referencia a poder ejecutar las actividades cotidianas por uno mismo sin depender de otra persona.
+Se denomina dependencia mixta cuando confluyen distintas tipologías de dependencia, como la física y la sensorial.
+La Ley 39/2006 clasifica la situación de dependencia en tres grados: Grado I (moderada), Grado II (severa) y Grado III (gran dependencia).
+David Ausubel formuló la teoría del aprendizaje significativo, destacando que los nuevos contenidos se integran mejor cuando se conectan con los conocimientos previos.
+La inteligencia reúne las capacidades cognitivas necesarias para razonar, comprender, aprender y solucionar problemas.
+En la codificación, la información sensorial se transforma en un código o representación mental que el cerebro puede procesar y guardar.
+El aprendizaje es un cambio relativamente duradero en la conducta o el conocimiento, fruto de la experiencia o la práctica, que facilita la adaptación al entorno.
+La capacidad es la aptitud o potencialidad para llevar a cabo una tarea o desarrollar una habilidad en el futuro.
+El estímulo neutro (EN) inicialmente no provoca la respuesta incondicionada; tras emparejarse con el estímulo incondicionado, pasa a ser estímulo condicionado.
+Cuando existen alteraciones mentales o cognitivas (como demencias o trastornos psíquicos) que limitan la comprensión, orientación o resolución de problemas, hablamos de dependencia psíquica.
+La percepción del tiempo está condicionada por las vivencias, motivaciones, estado de ánimo y ritmo personal de cada individuo.
+La Ley del Efecto establece que las conductas seguidas de consecuencias satisfactorias tienden a repetirse, mientras que las seguidas de consecuencias desagradables tienden a debilitarse.
+Entregar la golosina tras la conducta del niño refuerza esa conducta y aumenta la probabilidad de que vuelva a repetirla cuando desee otra golosina.
+El coste de respuesta retira o resta una cantidad de reforzadores o privilegios (como puntos, fichas o tiempo de ocio) tras una conducta inadecuada.
+El moldeamiento (o aproximaciones sucesivas) consiste en reforzar pasos cada vez más cercanos a la conducta final deseada cuando la persona aún no la realiza.
+La modificación de conducta actúa tanto para reducir/eliminar conductas problemáticas como para instaurar y fortalecer conductas adaptativas.
+Se aplica un coste de respuesta al retirar temporalmente la posibilidad de sacar libros como consecuencia de no devolverlos a tiempo.
+El desvanecimiento consiste en ir retirando progresivamente las fichas o apoyos artificiales a medida que la conducta se mantiene con reforzadores naturales.
+El moldeamiento sirve para desarrollar o incrementar conductas; sobrecorrección, tiempo fuera y saciación son técnicas orientadas a disminuir conductas.
+En la fase de preparación se presenta la intervención, se explican los objetivos y beneficios y se favorece la motivación y disposición de la persona.
+El análisis funcional de la conducta (AFC) permite conocer qué mantiene la conducta problema antes de elegir y aplicar una técnica de modificación.
+La sobrecorrección restitutiva exige no solo reparar el daño causado, sino restaurar y mejorar el entorno más allá del estado previo (limpiar toda la sala).
+El refuerzo negativo consiste en eliminar o evitar un estímulo desagradable/aversivo contingente a una conducta, aumentando así la probabilidad de que esta se repita.
+La dependencia severa corresponde al Grado II dentro de la clasificación oficial de grados de dependencia.
+El control de esfínteres (junto con alimentación, aseo, vestido o movilidad básica) es una ABVD; ir de compras, limpiar la casa o cuidar mascotas son AIVD.
+Tras recoger y analizar los datos en la valoración, en la fase de planificación se fijan los objetivos, contenidos, recursos y actividades del programa.
+El índice de Katz evalúa la independencia en las ABVD a partir de seis funciones básicas: baño, vestido, uso del retrete, movilidad/transferencia, continencia y alimentación.
+Una puntuación de 75 a 100 puntos en el Baremo de Valoración de la Dependencia (BVD) se corresponde con el Grado III (Gran dependencia).
+El profesional actúa como cooperador prestando ayuda y apoyo compartido cuando la persona conoce la tarea pero aún le cuesta realizarla de forma autónoma.
+El índice de Barthel valora el nivel de independencia en 10 actividades básicas de la vida diaria (alimentación, baño, vestido, arreglo, deposición, micción, retrete, traslado, deambulación y escaleras).
+Las AVD se clasifican en actividades básicas (ABVD), instrumentales (AIVD) y avanzadas (AAVD).
+Los programas de entrenamiento en habilidades de la vida diaria se estructuran en 5 fases: valoración, planificación, ejecución, evaluación y seguimiento.
+En la interpretación habitual del índice de Barthel (0-100), una puntuación en torno a 40 indica dependencia severa (por debajo de 20 suele considerarse total y 60 o más, leve/independiente según baremos de referencia).
+En la técnica de guía vidente, la persona con discapacidad visual camina un paso por detrás del guía (ligeramente desplazada a un lado), sujetándose por encima del codo.
+En decúbito supino (o dorsal) la persona está tumbada boca arriba, con la espalda apoyada; en decúbito prono está boca abajo.
+El componente cognitivo de la movilidad incluye la orientación espacial y temporal, la planificación de rutas y la toma de decisiones durante el desplazamiento.
+Al caminar con andador, la persona se sitúa dentro de la estructura o perímetro del producto de apoyo para ganar base de sustentación y estabilidad.
+Según la clave de esta autoevaluación, el empleo de ilustraciones, dibujos y pictogramas para identificar espacios, tareas u objetos se denomina simbolización.
+Según la clave de esta autoevaluación, la respuesta correcta es accesibilidad comunicativa.
+La orientación temporal permite ubicarse en el momento presente: hora, día de la semana, fecha, mes, estación o año.
+Para aliviar la presión sostenida sobre los tejidos y prevenir úlceras por presión, se recomiendan cambios posturales aproximadamente cada 2-3 horas.
+Cuando el usuario está inmovilizado y no puede colaborar, la transferencia de cama a silla requiere habitualmente 2 profesionales para realizar el traslado con seguridad y ergonomía.
+La técnica del toque (golpear ligeramente el suelo alternando a ambos lados) es adecuada en terrenos irregulares o con obstáculos donde el deslizamiento continuo se dificulta.
+Las habilidades sociales son repertorios de conductas aprendidas a través de la socialización y la práctica, no rasgos innatos.
+El estilo asertivo expresa opiniones, necesidades y límites de forma clara y respetuosa, defendiendo los propios derechos sin vulnerar los de los demás.
+Son fundamentales en todas las etapas de la vida y se van aprendiendo y perfeccionando mediante la experiencia social.
+En el modelo de déficit de habilidades sociales, la dificultad reside en que la persona no dispone de las conductas o no sabe cómo emitirlas adecuadamente.
+La empatía consiste en comprender la perspectiva y emociones de la otra persona y responder de manera sensible y acorde.
+La competencia social refleja el grado de eficacia global para interactuar y mantener relaciones satisfactorias y adaptadas en distintos contextos.
+La escucha activa implica atención plena, comprensión del mensaje verbal y no verbal y retroalimentación, evitando interrumpir o centrarse solo en responder rápido.
+Los programas de entrenamiento en habilidades sociales siguen las fases de valoración, planificación, ejecución y evaluación.
+Los tres componentes clásicos de las habilidades sociales son los conductuales (verbales, no verbales y paralingüísticos), los cognitivos (pensamientos, autoverbalizaciones, percepción social) y los fisiológicos (activación emocional/corporal).
+El mediador actúa como tercero neutral e imparcial que ayuda a las partes a comunicarse y buscar acuerdos por sí mismas.
+Según la clave de esta autoevaluación, la técnica de afrontamiento se clasifica como técnica cognitiva (mientras que orientación a la realidad y reminiscencia son de estimulación cognitiva y la respiración es de relajación).
+Los programas de estimulación y entrenamiento cognitivo ayudan a mantener capacidades, compensar pérdidas y ralentizar el avance del deterioro.
+Gracias a la plasticidad cerebral, pueden reorganizarse redes neuronales y recuperarse o compensarse ciertas funciones cognitivas.
+La relajación muscular progresiva de Jacobson se basa en tensar y destensar sistemáticamente distintos grupos musculares para percibir y reducir la tensión corporal.
+La atención voluntaria (o activa) depende de la voluntad y decisión consciente de la persona para dirigir su foco hacia un estímulo o tarea.
+El razonamiento deductivo extrae conclusiones lógicas y necesarias a partir de premisas o principios asumidos como verdaderos.
+La cognición comprende el conjunto de procesos mentales encargados de recibir, procesar y asimilar la información del entorno.
+El razonamiento es la capacidad cognitiva que permite relacionar ideas y deducir conclusiones a partir de premisas o datos.
+La terapia de orientación a la realidad (TOR) es una técnica clásica de estimulación cognitiva orientada a situar a la persona en tiempo, espacio y persona.
+Los TIS intervienen en la planificación, ejecución y evaluación de programas de entrenamiento cognitivo siempre bajo la supervisión de especialistas.`.split("\n");
+const T=[];
+const D=R.split("\n").map((l,i)=>{const a=l.split("|");const x=(T[i]||"").split("|");return{u:a[0],q:a[1],qx:x[0]||"",c:a[2],o:a.slice(2).map((t,k)=>({t,x:x[k+1]||""})),e:E[i]||""}});
+const $=id=>document.getElementById(id);
+let deck=[],known=0,total=0,cur=null,mode=1,done=false;
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(){const f=$("f").value;deck=sh(D.filter(x=>!f||x.u===f).slice());known=0;total=deck.length;$("done").style.display="none";$("game").style.display="block";next()}
+function stat(){$("p").style.width=(total?known/total*100:0)+"%";$("s1").textContent=(mode?"Vistas: ":"Aciertos: ")+known+" de "+total;$("s2").textContent="Pendientes: "+deck.length}
+function next(){stat();if(!deck.length){$("game").style.display="none";$("done").style.display="block";return}
+cur=deck[0];done=false;$("tg").textContent=cur.u==="S"?"Semestral":"Unidad "+cur.u;$("q").textContent=cur.q;$("qx").textContent=cur.qx;
+const box=$("os");box.innerHTML="";sh(cur.o.slice()).forEach(o=>{if(mode===1&&o.t!==cur.c)return;const b=document.createElement("button");b.className="o";b.dataset.t=o.t;b.appendChild(document.createTextNode(o.t));const s=document.createElement("div");s.className="x";s.textContent=o.x;b.appendChild(s);b.onclick=()=>pick(b,o.t);box.appendChild(b)});
+$("nx").style.display="none";$("ex").style.display="none";if(mode===1)reveal(null)}
+function reveal(sel){done=true;$("ex").textContent="Por qué: "+cur.e;$("ex").style.display="block";[...$("os").children].forEach(b=>{b.disabled=true;if(b.dataset.t===cur.c)b.classList.add("ok");else if(b===sel)b.classList.add("no")});$("nx").style.display="block";$("nx").focus()}
+function pick(b,t){if(done)return;reveal(b)}
+$("nx").onclick=()=>{if(!done)return;const c=deck.shift();
+if(mode===1){known++}else{const right=[...$("os").children].some(b=>b.classList.contains("no"));if(right){deck.splice(Math.min(3,deck.length),0,c)}else{known++}}
+next()};
+function setMode(m){mode=m;$("m1").classList.toggle("on",m===1);$("m2").classList.toggle("on",m===2);start()}
+$("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("f").onchange=start;
+start();
+</script></body></html>
